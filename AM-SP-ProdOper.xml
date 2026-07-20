@@ -1,0 +1,232 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="e9a3ec6f-f486-4417-b753-9c035e14cb67" Name="AM-SP-ProdOper" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIFilter LineNbr="11" IsActive="1" Name="AlarmV" FieldName="AMProdOper.baseQtyComplete" DataType="string" DisplayName="Alarm Level Cost Variance (%)" IsExpression="0" DefaultValue="20" ColSpan="1" Required="1" Hidden="1" />
+        <GIFilter LineNbr="10" IsActive="1" Name="WarningV" FieldName="AMProdOper.baseQtyComplete" DataType="string" DisplayName="Warning Level Cost Variance (%)" IsExpression="0" DefaultValue="10" ColSpan="1" Required="1" Hidden="1" />
+        <GIFilter LineNbr="9" IsActive="1" Name="AlarmL" FieldName="AMProdItem.baseQtyComplete" DataType="string" DisplayName="Alarm Level Labor Hours (%)" IsExpression="0" DefaultValue="120" ColSpan="1" Required="1" Hidden="1" />
+        <GIFilter LineNbr="8" IsActive="1" Name="WarningL" FieldName="AMProdItem.baseQtyComplete" DataType="string" DisplayName="Warning Level Labor Hours (%)" IsExpression="0" DefaultValue="110" ColSpan="1" Required="1" Hidden="1" />
+        <GIFilter LineNbr="7" IsActive="1" Name="CompleteL" FieldName="AMProdItem.baseQtyComplete" DataType="string" DisplayName="Normal Level Qty. Complete (%)" IsExpression="0" DefaultValue="90" ColSpan="1" Required="1" Hidden="1" />
+        <GIFilter LineNbr="6" IsActive="1" Name="Alarm" FieldName="AMProdOper.baseQtyComplete" DataType="string" DisplayName="Alarm Level Qty. Complete (%)" IsExpression="0" DefaultValue="110" ColSpan="1" Required="1" Hidden="1" />
+        <GIFilter LineNbr="5" IsActive="1" Name="Warning" FieldName="AMProdOper.baseQtyComplete" DataType="string" DisplayName="Warning Level Qty. Complete (%)" IsExpression="0" DefaultValue="105" ColSpan="1" Required="1" Hidden="1" />
+        <GIFilter LineNbr="4" IsActive="1" Name="Complete" FieldName="AMProdItem.baseQtyComplete" DataType="string" DisplayName="Normal Level Qty. Complete (%)" IsExpression="0" DefaultValue="100" ColSpan="1" Required="1" Hidden="1" />
+        <GIFilter LineNbr="2" IsActive="0" Name="ProdOrd" FieldName="AMProdItem.prodOrdID" DataType="string" DisplayName="Production Nbr." IsExpression="1" ColSpan="1" Required="0" Hidden="1" />
+        <GIFilter LineNbr="1" IsActive="0" Name="OrderType" FieldName="AMProdItem.orderType" DataType="string" DisplayName="Order Type" IsExpression="1" ColSpan="1" Required="0" Hidden="1" />
+        <GINavigationScreen Link="AM209000" LineNbr="1" SortOrder="1" WindowMode="W" IsActive="1" NoteID="f752121d-6664-ed11-83b8-44af28393d06">
+          <GINavigationParameter LineNbr="2" FieldName="ProdOrdID" ParameterName="AMProdItem.prodOrdID" IsExpression="0" />
+          <GINavigationParameter LineNbr="1" FieldName="OrderType" ParameterName="AMProdItem.orderType" IsExpression="0" />
+        </GINavigationScreen>
+        <GISort LineNbr="1" IsActive="1" DataFieldName="AMProdOper.operationID" SortOrder="A" />
+        <GITable Alias="AMPSetup" Name="PX.Objects.AM.AMPSetup" Type="0" />
+        <GITable Alias="AMProdOper" Name="PX.Objects.AM.AMProdOper" Type="0">
+          <GIRelation LineNbr="2" ChildTable="AMPSetup" IsActive="1" JoinType="L" />
+          <GIRelation LineNbr="1" ChildTable="AMProdItem" IsActive="1" JoinType="L">
+            <GIOn LineNbr="2" ParentField="AMProdOper.ProdOrdID" Condition="E" ChildField="AMProdItem.ProdOrdID" Operation="A" />
+            <GIOn LineNbr="1" ParentField="AMProdOper.OrderType" Condition="E" ChildField="AMProdItem.OrderType" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="31" SortOrder="22" IsActive="1" Field="=IIF(([AMProdOper.ActualLaborTime]/IIf( [AMProdOper.PlanLaborTime]=0,0.001, [AMProdOper.PlanLaborTime])*100)&lt;[CompleteL],'InProgress',IIF(([AMProdOper.ActualLaborTime]/IIf( [AMProdOper.PlanLaborTime]=0,0.001, [AMProdOper.PlanLaborTime])*100)&gt;=[CompleteL] AND ([AMProdOper.ActualLaborTime]/IIf( [AMProdOper.PlanLaborTime]=0,0.001, [AMProdOper.PlanLaborTime])*100)&lt;[WarningL],'Normal',IIF(([AMProdOper.ActualLaborTime]/IIf( [AMProdOper.PlanLaborTime]=0,0.001, [AMProdOper.PlanLaborTime])*100)&gt;=[WarningL] and ([AMProdOper.ActualLaborTime]/IIf( [AMProdOper.PlanLaborTime]=0,0.001, [AMProdOper.PlanLaborTime])*100)&lt;[AlarmL],'Warning','Alarm')))" Caption="Labor Hour Level" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d807f55d-f1cd-44e1-9385-ca9dbe68ce20" />
+          <GIResult LineNbr="30" SortOrder="21" IsActive="1" Caption="Cost Variance (%) Level" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e3ba2e37-a117-4088-b20c-ea744e662bf0">
+            <column name="Field"><![CDATA[=IIF((([AMProdOper.ActualFixedOverhead]+[AMProdOper.ActualLabor]+[AMProdOper.ActualMachine]+[AMProdOper.ActualMaterial]+[AMProdOper.ActualSubcontract]+[AMProdOper.ActualTool]+[AMProdOper.ActualVariableOverhead]) -([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]))/IIf( ([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead])=0, 0.001,([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]))*100<[WarningV],'Normal',IIF((([AMProdOper.ActualFixedOverhead]+[AMProdOper.ActualLabor]+[AMProdOper.ActualMachine]+[AMProdOper.ActualMaterial]+[AMProdOper.ActualSubcontract]+[AMProdOper.ActualTool]+[AMProdOper.ActualVariableOverhead]) -([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]))/IIf( ([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead])=0, 0.001,([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]))*100>=[WarningV]AND (([AMProdOper.ActualFixedOverhead]+[AMProdOper.ActualLabor]+[AMProdOper.ActualMachine]+[AMProdOper.ActualMaterial]+[AMProdOper.ActualSubcontract]+[AMProdOper.ActualTool]+[AMProdOper.ActualVariableOverhead]) -([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]))/IIf( ([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead])=0, 0.001,([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]))*100 <[AlarmV], 'Warning','Alarm'))]]></column>
+          </GIResult>
+          <GIResult LineNbr="28" SortOrder="20" IsActive="1" Field="=IIF(IIF([AMPSetup.InclScrap]=1,[AMProdOper.QtyComplete]+[AMProdOper.QtyScrapped],[AMProdOper.QtyComplete])/[AMProdOper.TotalQty]*100&lt;[Complete],'InProgress',IIF(IIF([AMPSetup.InclScrap]=1,[AMProdOper.QtyComplete]+[AMProdOper.QtyScrapped],[AMProdOper.QtyComplete])/[AMProdOper.TotalQty]*100&gt;=[Complete] AND IIF([AMPSetup.InclScrap]=1,[AMProdOper.QtyComplete]+[AMProdOper.QtyScrapped],[AMProdOper.QtyComplete])/[AMProdOper.TotalQty]*100&lt;[Warning],'Normal',IIF(IIF([AMPSetup.InclScrap]=1,[AMProdOper.QtyComplete]+[AMProdOper.QtyScrapped],[AMProdOper.QtyComplete])/[AMProdOper.TotalQty]*100&gt;=[Warning] AND IIF([AMPSetup.InclScrap]=1,[AMProdOper.QtyComplete]+[AMProdOper.QtyScrapped],[AMProdOper.QtyComplete])/[AMProdOper.TotalQty]*100 &lt;[Alarm], 'Warning','Alarm')))" Caption="Qty Complete Level" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9c2f9e9c-0666-48a2-9297-72f27674fc07" />
+          <GIResult LineNbr="26" SortOrder="19" IsActive="1" Field="actualLaborTime" Caption="Actual Labor Hours" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="931eea82-fe38-4370-9d75-d23b74ee53f0" />
+          <GIResult LineNbr="25" SortOrder="18" IsActive="1" Field="planLaborTime" Caption="Planned Labor Hours" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="94b653c0-5e2b-4a92-b1f3-1b7906410872" />
+          <GIResult LineNbr="23" SortOrder="16" IsActive="1" Field="=([AMProdOper.ActualLaborTime]/IIf( [AMProdOper.PlanLaborTime]=0,0.001, [AMProdOper.PlanLaborTime])*100)" SchemaField="AMProdOper.ActualLabor" Caption="Recorded Labor Hours (%)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9777ea10-9178-488f-8e16-ef71caadc45c" />
+          <GIResult LineNbr="21" SortOrder="15" IsActive="1" Field="operationCD" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="49cf467f-4e67-45ef-8ab7-54c1c819db38" />
+          <GIResult LineNbr="20" SortOrder="14" IsActive="1" Field="varianceVariableOverhead" Caption="Variable Overhead Variance" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="dde46823-dabb-495f-921c-75193d4c827c" />
+          <GIResult LineNbr="19" SortOrder="13" IsActive="1" Field="varianceTool" Caption="Tool Cost Variance" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="23b79526-3b40-4180-8d87-da9c803fe41c" />
+          <GIResult LineNbr="18" SortOrder="12" IsActive="1" Field="varianceSubcontract" Caption="Subcontract Variance Cost" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a809e9bd-b4f8-4b10-bbbf-ca669dc73b17" />
+          <GIResult LineNbr="17" SortOrder="11" IsActive="1" Field="varianceMaterial" Caption="Material Cost Variance" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ffd0f8f8-251c-4e8f-a847-d366697d6306" />
+          <GIResult LineNbr="16" SortOrder="10" IsActive="1" Field="varianceMachine" Caption="Machine Cost Variance" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e4cdc2b6-7c5f-432b-942e-f206357193fe" />
+          <GIResult LineNbr="15" SortOrder="9" IsActive="1" Field="varianceLabor" Caption="Labor Cost Variacne" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5a85304d-6a7f-49e2-accd-d7a68df4e4b3" />
+          <GIResult LineNbr="14" SortOrder="8" IsActive="1" Field="varianceFixedOverhead" Caption="Fixed Overhead Variance" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0fcee265-7e07-481e-8182-609bc660062c" />
+          <GIResult LineNbr="13" SortOrder="7" IsActive="1" Field="varianceTotal" SchemaField="AMProdItem.WIPTotal" Caption="Total Variance" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="44d0e7cf-6616-452d-bde4-e52064c0054d" />
+          <GIResult LineNbr="12" SortOrder="6" IsActive="1" Field="= (([AMProdOper.ActualFixedOverhead]+[AMProdOper.ActualLabor]+[AMProdOper.ActualMachine]+[AMProdOper.ActualMaterial]+[AMProdOper.ActualSubcontract]+[AMProdOper.ActualTool]+[AMProdOper.ActualVariableOverhead]) -([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]))/IIf( ([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead])=0, 0.001,([AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]))*100" SchemaField="AMProdOper.ActualLabor" Caption="Cost Variance (%)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f7fd48e7-230c-41ae-bf5b-857bd2506518" />
+          <GIResult LineNbr="11" SortOrder="5" IsActive="1" Field="=[AMProdOper.PlanFixedOverhead]+[AMProdOper.PlanLabor]+[AMProdOper.PlanMachine]+[AMProdOper.PlanMaterial]+[AMProdOper.PlanSubcontract]+[AMProdOper.PlanTool]+[AMProdOper.PlanVariableOverhead]" SchemaField="AMProdOper.ActualLabor" Caption="Planned Cost" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="74def68e-7e55-494f-a7f1-71aa6b7d6326" />
+          <GIResult LineNbr="10" SortOrder="4" IsActive="1" Field="=([AMProdOper.ActualFixedOverhead]+[AMProdOper.ActualLabor]+[AMProdOper.ActualMachine]+[AMProdOper.ActualMaterial]+[AMProdOper.ActualSubcontract]+[AMProdOper.ActualTool]+[AMProdOper.ActualVariableOverhead])" SchemaField="AMProdOper.ActualLabor" Caption="Actual Cost" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="39b5e654-cb4a-47bb-8293-f055abd158de" />
+          <GIResult LineNbr="9" SortOrder="3" IsActive="1" Field="=IIF([AMPSetup.InclScrap]=1,[AMProdOper.QtyComplete]+[AMProdOper.QtyScrapped],[AMProdOper.QtyComplete])/[AMProdOper.TotalQty]*100" SchemaField="AMProdItem.QtyComplete" Caption="Qty. Complete (%)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cbd9856a-d456-4f3d-96bd-87b7a8913f7c" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="prodOrdID" IsVisible="1" DefaultNav="0" NavigationNbr="1" QuickFilter="0" FastFilter="0" RowID="dc143fff-7410-47d2-b786-9a0a0f1e7777" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="orderType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0c6e0a00-df53-4aa5-99b3-f9f9eb27fcd7" />
+        </GITable>
+        <GITable Alias="AMProdItem" Name="PX.Objects.AM.AMProdItem" Type="0">
+          <GIResult LineNbr="24" SortOrder="17" IsActive="1" Field="inventoryID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="59197f42-7a56-4a77-aa56-0d4f45f5bc60" />
+        </GITable>
+        <GIWhere LineNbr="2" IsActive="0" DataFieldName="AMProdOper.prodOrdID" Condition="E" IsExpression="0" Value1="[ProdOrd]" Operation="A" />
+        <GIWhere LineNbr="1" IsActive="0" DataFieldName="AMProdOper.orderType" Condition="E" IsExpression="0" Value1="[OrderType]" Operation="A" />
+        <SiteMap linkname="toDesignById">
+          <row Title="Production Order Operation Details" Url="~/GenericInquiry/GenericInquiry.aspx?id=e9a3ec6f-f486-4417-b753-9c035e14cb67" ScreenID="AM0028SP" NodeID="6f783abe-8705-4370-8883-b7d2cf2e7cc8" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <MUIScreen IsPortal="0" WorkspaceID="00000000-0000-0000-0000-000000000000" Order="643112" SubcategoryID="aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa" />
+          </row>
+        </SiteMap>
+      </row>
+    </GIDesign>
+  </data>
+</data-set>

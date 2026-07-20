@@ -1,0 +1,400 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="282aa320-8edf-4404-83f0-cd68f895acb7" Name="Stasha - Authorize Export" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;">
+        <GITable Alias="StashaRefunds" Name="1357380c-b31d-4564-b0d4-ab3067539e75" Type="1">
+          <GIResult LineNbr="25" SortOrder="1" IsActive="1" Field="ARPayment_docDate" Caption="Date (DELETE ME!)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="866ed48e-f7c6-44e8-9eb3-3719d372d2cd" />
+          <GIResult LineNbr="24" SortOrder="25" IsActive="1" Field="Contact_eMail" Caption="Customer EMail" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1ed1afc5-258e-46fa-a2c9-c0fdbc139466" />
+          <GIResult LineNbr="23" SortOrder="24" IsActive="1" Field="=''" Caption="Customer Fax" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="322a2ec3-7b18-463e-abd2-afcd8d6a9194" />
+          <GIResult LineNbr="22" SortOrder="23" IsActive="1" Field="=''" Caption="Customer Phone" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="53e9d3ce-e52c-434d-a4df-dbc65219b0b0" />
+          <GIResult LineNbr="21" SortOrder="22" IsActive="1" Field="=''" Caption="Customer Zip" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d3f094e0-4e9f-405f-ac41-98531be82952" />
+          <GIResult LineNbr="20" SortOrder="21" IsActive="1" Field="=''" Caption="Customer State" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cbcf75f3-b7e2-40c3-b5cd-cff03c66c6b9" />
+          <GIResult LineNbr="19" SortOrder="20" IsActive="1" Field="=''" Caption="Customer City" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4d8dfb1c-453a-473e-ada0-dc1f79c6e84b" />
+          <GIResult LineNbr="18" SortOrder="19" IsActive="1" Field="=''" Caption="Customer Address" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e2a470b1-3499-491a-9607-85d00db32384" />
+          <GIResult LineNbr="17" SortOrder="18" IsActive="1" Field="=''" Caption="Customer Company" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="806607cf-a457-4071-8df6-671695f4f250" />
+          <GIResult LineNbr="16" SortOrder="17" IsActive="1" Field="=''" Caption="Customer Last Name" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a3a03d97-a43a-4044-a675-14f32344f874" />
+          <GIResult LineNbr="15" SortOrder="16" IsActive="1" Field="=''" Caption="Customer First Name" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="fcefc8f5-4b46-4ad5-a009-3f5907c151c8" />
+          <GIResult LineNbr="14" SortOrder="15" IsActive="1" Field="ARPayment_customerID" Caption="Customer ID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="260ceca5-1243-4f44-97f3-f524172e48d7" />
+          <GIResult LineNbr="13" SortOrder="14" IsActive="1" Field="=''" Caption="Bank Name" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f30422ff-5646-4fbf-b282-fe1fe9a92712" />
+          <GIResult LineNbr="12" SortOrder="13" IsActive="1" Field="=''" Caption="Bank ABA Routing Code" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="36e31518-dc0c-4bb6-a9a9-05d68f1c49d2" />
+          <GIResult LineNbr="11" SortOrder="12" IsActive="1" Field="=''" Caption="Bank Account Type" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b71f3d1b-866a-4c78-85cd-a104d3b4441c" />
+          <GIResult LineNbr="10" SortOrder="11" IsActive="1" Field="=''" Caption="Bank Account Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ebed9fdb-5f81-4621-ae5d-3117066b59ef" />
+          <GIResult LineNbr="9" SortOrder="10" IsActive="1" Field="=''" Caption="Credit Card Exp Date" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1baec7f4-e1a1-4e43-92cf-d032c039aca1" />
+          <GIResult LineNbr="8" SortOrder="9" IsActive="1" Field="ARPayment_AttributeLAST4CCNUM" Caption="Credit Card Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4803af61-388d-4b96-a684-58c732ae8c2f" />
+          <GIResult LineNbr="7" SortOrder="8" IsActive="1" Field="ARPayment_extRefNbr" Caption="Transaction ID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2a7e1f9e-12e8-4154-b55b-cf12bfb1e371" />
+          <GIResult LineNbr="6" SortOrder="7" IsActive="1" Field="=''" Caption="Authorization Code" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="aea9d2e7-6687-48cc-9898-5dffa752b8f3" />
+          <GIResult LineNbr="5" SortOrder="6" IsActive="1" Field="='CREDIT'" Caption="Transaction Type" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1bf67462-9b34-473a-a73c-9a288cf0bb9e" />
+          <GIResult LineNbr="4" SortOrder="5" IsActive="1" Field="='CC'" Caption="Payment Method" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f9c092a5-2c11-4e4d-84bf-8cfab5068feb" />
+          <GIResult LineNbr="3" SortOrder="4" IsActive="1" Field="ARPayment_Formulaea671fe32b1a463a81e1533f31c24578" SchemaField="StashaRefunds.ARPayment_curyOrigDocAmt" Caption="Amount" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="30d0ea41-fa9d-4e0b-a1c1-47bcbd303c84" />
+          <GIResult LineNbr="2" SortOrder="3" IsActive="1" Field="ARPayment_docDesc" Caption="Description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b7621d7a-7d3d-43d0-8f49-b916e72ee5e2" />
+          <GIResult LineNbr="1" SortOrder="2" IsActive="1" Field="ARPayment_refNbr" Caption="Invoice Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ffac887a-8a1d-4908-9594-0c93bf4eb7be" />
+        </GITable>
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="StashaRefunds.ARPayment_paymentMethodID" Condition="E" IsExpression="1" Value1="UNSETTLED" Operation="A" />
+        <SiteMap linkname="toDesignById">
+          <row Title="Authorize Refund Batch Export - FITER ONLY" Url="~/genericinquiry/genericinquiry.aspx?id=282aa320-8edf-4404-83f0-cd68f895acb7" ScreenID="GI700196" NodeID="9d067013-7111-4a51-b266-bf94e740cb73" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <FilterHeader FilterID="15dc0e86-eb7e-f111-bb12-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Refund Owed CC In ACU" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="2">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRefunds_ARPayment_docDate" Condition="3" ValueSt="@Today-180" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRefunds_ARPayment_AttributeLAST4CCNUM" Condition="12" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRefunds_ARPayment_Formulaea671fe32b1a463a81e1533f31c24578" Condition="2" ValueSt="0" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+            </FilterHeader>
+            <MUIScreen IsPortal="0" WorkspaceID="d5cbc4c3-5f8b-40da-80c9-49897f1f74b8" Order="180" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+      <row DesignID="cd91f35b-7091-4493-bf3a-a99588ae4037" Name="Stasha - Applied To Order on PMT and PPM" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="2" IsActive="1" DataFieldName="SOAdjust.adjgRefNbr" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="SOAdjust.adjgDocType" />
+        <GITable Alias="SOAdjust" Name="PX.Objects.SO.SOAdjust" Type="0">
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="curyAdjgAmt" Caption="Applied To Order" IsVisible="1" DefaultNav="1" AggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="19aafc54-cb48-480f-8223-bb1479f052fa" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="adjgRefNbr" Caption="Payment Ref Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0e7815b4-de66-42d0-a88b-19ef7cdedb6b" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="adjgDocType" Caption="Payment Type" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f87e899a-2329-41b0-aa78-fb2e97f29ff2" />
+        </GITable>
+      </row>
+      <row DesignID="a585fcb6-e5d9-44d3-b0a3-3769c31ecd84" Name="Stasha - Credit Write Offs for Payments and Prepayments" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="2" IsActive="1" DataFieldName="ARAdjust.adjgRefNbr" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="ARAdjust.adjgDocType" />
+        <GITable Alias="ARAdjust" Name="PX.Objects.AR.ARAdjust" Type="0">
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="adjAmt" Caption="Write Off Amount" IsVisible="1" DefaultNav="1" AggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="6f10a381-4c63-428f-a548-65f562cf3293" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="adjgRefNbr" Caption="Payment Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c7169e1f-ee7b-4791-8419-fe91b50491b1" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="adjgDocType" Caption="Payment Type" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1545a3e5-64d2-4d51-9343-f10aeae12bb7" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="adjdDocType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ef7d03d6-7d25-4cac-a5a1-eb96785a85eb" />
+        </GITable>
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="ARAdjust.adjgDocType" Condition="E" IsExpression="0" Value1="='PMT'" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="2" IsActive="1" OpenBrackets="(" DataFieldName="ARAdjust.adjgDocType" Condition="E" IsExpression="0" Value1="='PPM'" Operation="O" />
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="ARAdjust.adjdDocType" Condition="E" IsExpression="0" Value1="='SMC'" Operation="A" />
+      </row>
+      <row DesignID="4bb5d934-c449-4d82-8b59-5ed497adfc1d" Name="Stasha - Invoices on PPM and PMT" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="3" IsActive="1" DataFieldName="ARAdjust.adjdDocType" />
+        <GIGroupBy LineNbr="2" IsActive="1" DataFieldName="ARAdjust.adjgRefNbr" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="ARAdjust.adjgDocType" />
+        <GITable Alias="ARAdjust" Name="PX.Objects.AR.ARAdjust" Type="0">
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="adjAmt" Caption="Invoice Amount" IsVisible="1" DefaultNav="1" AggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="75ff3b4b-79b0-4906-a771-1b5fb3eb17b7" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="adjgRefNbr" Caption="Payment Ref Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a7840e2f-4376-4821-afd8-7be6869b4bd3" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="adjgDocType" Caption="Payment Doc Type" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="50ebed7c-6aed-4349-b9d9-79a0cefe783f" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="adjdDocType" Caption="Invoice Doc Type" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4f123ad7-666a-4ec4-b304-82c6c6758637" />
+        </GITable>
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="ARAdjust.adjgDocType" Condition="E" IsExpression="0" Value1="='PMT'" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="2" IsActive="1" OpenBrackets="(" DataFieldName="ARAdjust.adjgDocType" Condition="E" IsExpression="0" Value1="='PPM'" Operation="O" />
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="ARAdjust.adjdDocType" Condition="E" IsExpression="1" Value1="INV" Operation="A" />
+      </row>
+      <row DesignID="1357380c-b31d-4564-b0d4-ab3067539e75" Name="Stasha - Refunds" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GINavigationScreen Link="AR302000" LineNbr="1" SortOrder="1" WindowMode="L" IsActive="1" NoteID="6bec61ae-7a53-f111-bb10-0affe7cff0d1">
+          <GINavigationParameter LineNbr="2" FieldName="RefNbr" ParameterName="ARPayment.refNbr" IsExpression="0" />
+          <GINavigationParameter LineNbr="1" FieldName="DocType" ParameterName="ARPayment.docType" IsExpression="0" />
+        </GINavigationScreen>
+        <GITable Alias="StashaSOAdjustandSOOrder" Name="1781ad34-4a43-433c-9704-356920bc29bc" Type="1">
+          <GIResult LineNbr="21" SortOrder="20" IsActive="1" Field="SOOrder_Formulabfd20bacf2de4212b80cb7bcc6fca6e7" Caption="OGS" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1a915c5b-a353-437e-b7c7-088ec176250a" />
+          <GIResult LineNbr="19" SortOrder="19" IsActive="1" Field="SOOrder_Formulacfede13995ad4d789d94e257e609f2eb" Caption="Seeds" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="64e14f54-43f1-4424-9a09-ba9e434df098" />
+          <GIResult LineNbr="18" SortOrder="18" IsActive="1" Field="SOOrder_Formulafc83cc1f03714599aa29649d30cd56df" Caption="Bulbs" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="232bf04a-dd3c-40b1-9083-f03b438d7c0e" />
+          <GIResult LineNbr="17" SortOrder="17" IsActive="1" Field="SOOrder_Formula9f820f536ed84a1eb127e639d8390cf0" Caption="POE" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2174a900-94fa-4e4c-8fb3-26f6e2bb6c5d" />
+          <GIResult LineNbr="16" SortOrder="16" IsActive="1" Field="=[StashaSOAdjustandSOOrder.SOOrder_Formulaa8e4a225ad5c468891a3fc03ad740a61]" Caption="Trees" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e25bbddd-5541-4b4e-ac1b-adc89f6433e3" />
+        </GITable>
+        <GITable Alias="StashaRefundsonPPMandPMT" Name="0ec49d70-dffa-4cd1-a0c4-f4065d99dbaa" Type="1">
+          <GIResult LineNbr="9" SortOrder="10" IsActive="1" Field="=CDec(IsNull([StashaRefundsonPPMandPMT.ARAdjust_adjAmt],'0.00'))" SchemaField="ARPayment.CuryOrigDocAmt" Caption="Refund Amount" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="30cd7f65-28d7-44a8-9039-d04483f00b3c" />
+          <GIResult LineNbr="8" SortOrder="9" IsActive="0" Field="ARAdjust_adjdRefNbr" Caption="Payment Ref Number (Refund)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7cd97710-f471-4c2c-880d-1ec96c603494" />
+        </GITable>
+        <GITable Alias="StashaInvoicesonPPMandPMT" Name="4bb5d934-c449-4d82-8b59-5ed497adfc1d" Type="1">
+          <GIResult LineNbr="12" SortOrder="13" IsActive="1" Field="=IsNull([StashaInvoicesonPPMandPMT.ARAdjust_adjAmt],'0.00')" SchemaField="ARPayment.CuryOrigDocAmt" Caption="Invoice Amount" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="53adcf2a-45ee-46b7-858e-a9de274ba19c" />
+          <GIResult LineNbr="11" SortOrder="12" IsActive="0" Field="ARAdjust_adjgRefNbr" Caption="Payment Ref Number (Invoice)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0fa4b1e1-640e-419b-91bc-213b3ef7371c" />
+          <GIResult LineNbr="10" SortOrder="11" IsActive="0" Field="ARAdjust_adjgDocType" Caption="Payment Type (Invoice)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b3e5c071-ed72-4bc9-b88f-f2f2f1b2f428" />
+        </GITable>
+        <GITable Alias="StashaCreditWriteOffsforPaymentsandPrepayments" Name="a585fcb6-e5d9-44d3-b0a3-3769c31ecd84" Type="1">
+          <GIResult LineNbr="13" SortOrder="14" IsActive="1" Field="=CDec(isnull([StashaCreditWriteOffsforPaymentsandPrepayments.ARAdjust_adjAmt],'0.00'))" SchemaField="ARPayment.CuryOrigDocAmt" Caption="Credit Write Off Amount" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="abbea7ee-e1d3-4781-8617-53dd4b41414e" />
+        </GITable>
+        <GITable Alias="StashaAppliedToOrderonPMTandPPM" Name="cd91f35b-7091-4493-bf3a-a99588ae4037" Type="1">
+          <GIResult LineNbr="6" SortOrder="8" IsActive="1" Field="=IsNull([StashaAppliedToOrderonPMTandPPM.SOAdjust_curyAdjgAmt],'0.00')" SchemaField="ARPayment.CuryOrigDocAmt" Caption="Applied To Order" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0ea39af6-d3e0-40b4-97c0-36ccd132462f" />
+        </GITable>
+        <GITable Alias="Contact" Name="PX.Objects.CR.Contact" Type="0">
+          <GIResult LineNbr="7" SortOrder="7" IsActive="1" Field="eMail" Caption="Email" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="135976e5-2164-4bae-b4db-ca87310ac623" />
+        </GITable>
+        <GITable Alias="ARPayment" Name="PX.Objects.AR.ARPayment" Type="0">
+          <GIRelation LineNbr="6" ChildTable="Contact" IsActive="1" JoinType="L">
+            <GIOn LineNbr="11" ParentField="customerID" Condition="E" ChildField="contactID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="5" ChildTable="StashaSOAdjustandSOOrder" IsActive="1" JoinType="L">
+            <GIOn LineNbr="10" ParentField="refNbr" Condition="E" ChildField="SOAdjust_adjgRefNbr" Operation="A" />
+            <GIOn LineNbr="9" ParentField="docType" Condition="E" ChildField="SOAdjust_adjgDocType" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="4" ChildTable="StashaCreditWriteOffsforPaymentsandPrepayments" IsActive="1" JoinType="L">
+            <GIOn LineNbr="8" ParentField="refNbr" Condition="E" ChildField="ARAdjust_adjgRefNbr" Operation="A" />
+            <GIOn LineNbr="7" ParentField="docType" Condition="E" ChildField="ARAdjust_adjgDocType" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="3" ChildTable="StashaInvoicesonPPMandPMT" IsActive="1" JoinType="L">
+            <GIOn LineNbr="6" ParentField="refNbr" Condition="E" ChildField="ARAdjust_adjgRefNbr" Operation="A" />
+            <GIOn LineNbr="5" ParentField="docType" Condition="E" ChildField="ARAdjust_adjgDocType" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="2" ChildTable="StashaRefundsonPPMandPMT" IsActive="1" JoinType="L">
+            <GIOn LineNbr="4" ParentField="refNbr" Condition="E" ChildField="ARAdjust_adjdRefNbr" Operation="A" />
+            <GIOn LineNbr="3" ParentField="docType" Condition="E" ChildField="ARAdjust_adjdDocType" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="1" ChildTable="StashaAppliedToOrderonPMTandPPM" IsActive="1" JoinType="L">
+            <GIOn LineNbr="2" ParentField="refNbr" Condition="E" ChildField="SOAdjust_adjgRefNbr" Operation="A" />
+            <GIOn LineNbr="1" ParentField="docType" Condition="E" ChildField="SOAdjust_adjgDocType" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="25" SortOrder="24" IsActive="1" Field="customerID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e5ebde66-0ec7-4226-8c93-797182e93608" />
+          <GIResult LineNbr="24" SortOrder="23" IsActive="1" Field="customerID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="98465951-1da0-4161-87e1-9665b81c2327" />
+          <GIResult LineNbr="23" SortOrder="22" IsActive="1" Field="AttributeLAST4CCNUM" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="41a2c633-e887-4d52-9f37-b116d9d21df8" />
+          <GIResult LineNbr="22" SortOrder="21" IsActive="1" Field="docDesc" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="07c5dda8-ff86-4b08-b556-b730e50b4ae9" />
+          <GIResult LineNbr="20" SortOrder="1" IsActive="1" Field="docDate" Caption="Payment Date" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f05a5ad6-ae19-44d1-adb9-8c69b7912d43" />
+          <GIResult LineNbr="15" SortOrder="4" IsActive="1" Field="paymentMethodID" Caption="Payment Method" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f241ef72-7be9-4c4a-ab34-411ce34eb59f" />
+          <GIResult LineNbr="14" SortOrder="15" IsActive="1" Field="=CDec(isnull([ARPayment.CuryOrigDocAmt],'0.00'))-(    CDec(isnull([StashaAppliedToOrderonPMTandPPM.SOAdjust_curyAdjgAmt],'0.00'))+    CDec(isnull([StashaRefundsonPPMandPMT.ARAdjust_adjAmt],'0.00'))+    CDec(isnull([StashaInvoicesonPPMandPMT.ARAdjust_adjAmt],'0.00'))+    CDec(isnull([StashaCreditWriteOffsforPaymentsandPrepayments.ARAdjust_adjAmt],'0.00')))" SchemaField="ARPayment.CuryOrigDocAmt" Caption="Possible Refund" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="ea671fe3-2b1a-463a-81e1-533f31c24578" />
+          <GIResult LineNbr="4" SortOrder="6" IsActive="1" Field="extRefNbr" Caption="External Payment Ref Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="248105e7-68f6-43cc-98a4-e5afea659f29" />
+          <GIResult LineNbr="3" SortOrder="5" IsActive="1" Field="curyOrigDocAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9f59078d-302a-4491-9ab5-439ef06f5d87" />
+          <GIResult LineNbr="2" SortOrder="3" IsActive="1" Field="refNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c2c1ccde-da16-4a19-85a5-8f6a79ea4668" />
+          <GIResult LineNbr="1" SortOrder="2" IsActive="1" Field="docType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="fec423be-0e91-463b-9324-42d0d1fe0929" />
+        </GITable>
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="ARPayment.status" Condition="NE" IsExpression="1" Value1="V" Operation="A" />
+        <GIWhere LineNbr="2" IsActive="1" DataFieldName="ARPayment.docType" Condition="E" IsExpression="1" Value1="PPM" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="1" IsActive="1" OpenBrackets="(" DataFieldName="ARPayment.docType" Condition="E" IsExpression="1" Value1="PMT" Operation="O" />
+        <SiteMap linkname="toDesignById">
+          <row Title="Refunds" Url="~/GenericInquiry/GenericInquiry.aspx?id=1357380c-b31d-4564-b0d4-ab3067539e75" ScreenID="GI955139" NodeID="801e5b36-3045-48a3-af5f-545b347414ab" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <FilterHeader FilterID="798d0344-256f-f111-bb12-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Refunds - POE" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="4">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="ARPayment_Formulaea671fe32b1a463a81e1533f31c24578" Condition="2" ValueSt="0" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaSOAdjustandSOOrder_SOOrder_Formula9f820f536ed84a1eb127e639d8390cf0" Condition="12" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaSOAdjustandSOOrder_SOOrder_Formulabfd20bacf2de4212b80cb7bcc6fca6e7" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+            </FilterHeader>
+            <FilterHeader FilterID="608b652b-df60-f111-bb10-0affe7cff0d1" UserName="ryan@fedcoseeds.com" ViewName="Results" FilterName="REFUNDS - SEEDS" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="3">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="ARPayment_Formulaea671fe32b1a463a81e1533f31c24578" Condition="2" ValueSt="0" ValueSt2="0" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaSOAdjustandSOOrder_SOOrder_Formulacfede13995ad4d789d94e257e609f2eb" Condition="12" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="4da8dd67-4954-f111-bb10-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Refunds - Trees" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="2">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="ARPayment_Formulaea671fe32b1a463a81e1533f31c24578" Condition="1" ValueSt="0" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaSOAdjustandSOOrder_SOOrder_Formulaa8e4a225ad5c468891a3fc03ad740a61" Condition="12" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+            </FilterHeader>
+            <MUIScreen IsPortal="0" WorkspaceID="d5cbc4c3-5f8b-40da-80c9-49897f1f74b8" Order="60" SubcategoryID="38d13a6e-3076-42fb-9fce-62fa33897da6">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+      <row DesignID="0ec49d70-dffa-4cd1-a0c4-f4065d99dbaa" Name="Stasha - Refunds on PPM and PMT" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="2" IsActive="1" DataFieldName="ARAdjust.adjdRefNbr" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="ARAdjust.adjdDocType" />
+        <GISort LineNbr="2" IsActive="1" DataFieldName="ARAdjust.adjdRefNbr" SortOrder="A" />
+        <GISort LineNbr="1" IsActive="1" DataFieldName="ARAdjust.adjdDocType" SortOrder="A" />
+        <GITable Alias="ARAdjust" Name="PX.Objects.AR.ARAdjust" Type="0">
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="adjAmt" Caption="Refund Amount" IsVisible="1" DefaultNav="1" AggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="9cf8e1ec-cc41-4326-b9f6-cd9ac3e6248e" />
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="adjdRefNbr" Caption="Payment Ref Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="362d18b1-c24f-4938-8bc7-e1edcadb3dfa" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="adjdDocType" Caption="Payment Type" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7697a362-9d6f-401f-aca2-56327ac35fb9" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="adjgRefNbr" Caption="Refund Ref Number" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cce9447b-5f9e-42b6-9884-3e893a3205fb" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="adjgDocType" Caption="Refund Doc Type" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f56ed34c-4c44-4841-a280-c2c2c4f930b3" />
+        </GITable>
+        <GIWhere LineNbr="2" IsActive="1" DataFieldName="ARAdjust.adjgDocType" Condition="E" IsExpression="0" Value1="='VRF'" Operation="A" />
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="ARAdjust.adjgDocType" Condition="E" IsExpression="0" Value1="='REF'" Operation="O" />
+      </row>
+      <row DesignID="1781ad34-4a43-433c-9704-356920bc29bc" Name="Stasha - SOAdjust and SOOrder" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="2" IsActive="1" DataFieldName="SOAdjust.adjgRefNbr" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="SOAdjust.adjgDocType" />
+        <GITable Alias="SOOrder" Name="PX.Objects.SO.SOOrder" Type="0">
+          <GIResult LineNbr="12" SortOrder="12" IsActive="1" Field="=iif([SOOrder.BranchID]=5,[SOOrder.OrderNbr],Null)" Caption="Seeds" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cfede139-95ad-4d78-9d94-e257e609f2eb" />
+          <GIResult LineNbr="11" SortOrder="11" IsActive="1" Field="=iif([SOOrder.BranchID]=8,[SOOrder.OrderNbr],Null)" Caption="Bulbs" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="fc83cc1f-0371-4599-aa29-649d30cd56df" />
+          <GIResult LineNbr="10" SortOrder="10" IsActive="1" Field="=iif([SOOrder.BranchID]=10,[SOOrder.OrderNbr],Null)" Caption="POE" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9f820f53-6ed8-4a1e-b127-e639d8390cf0" />
+          <GIResult LineNbr="9" SortOrder="9" IsActive="1" Field="=iif([SOOrder.BranchID]=4,[SOOrder.OrderNbr],Null)" Caption="Trees" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a8e4a225-ad5c-4688-91a3-fc03ad740a61" />
+          <GIResult LineNbr="8" SortOrder="8" IsActive="1" Field="=[SOOrder.BranchID]" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4d0d7e18-cff1-4810-8308-8651ca02d5c7" />
+          <GIResult LineNbr="7" SortOrder="7" IsActive="1" Field="=iif([SOOrder.BranchID]=3,[SOOrder.OrderNbr],Null)" Caption="OGS" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="bfd20bac-f2de-4212-b80c-b7bcc6fca6e7" />
+          <GIResult LineNbr="6" SortOrder="6" IsActive="1" Field="branchID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d898a58a-b016-44ce-a1f5-122b49ebb7e4" />
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="customerOrderNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0d36a9c0-c433-4572-aa71-d37e97c8e875" />
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="orderNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0da52fca-5a01-48d9-a836-05a67f72dd81" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="orderType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2cec4696-71a1-4761-8eb5-453d72eeb4b1" />
+        </GITable>
+        <GITable Alias="SOAdjust" Name="PX.Objects.SO.SOAdjust" Type="0">
+          <GIRelation LineNbr="1" ChildTable="SOOrder" IsActive="1" JoinType="I">
+            <GIOn LineNbr="2" ParentField="adjdOrderNbr" Condition="E" ChildField="orderNbr" Operation="A" />
+            <GIOn LineNbr="1" ParentField="adjdOrderType" Condition="E" ChildField="orderType" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="adjgRefNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ec5eb604-4eee-4019-b384-03f8b04527ec" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="adjgDocType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="64455ea9-cd3d-4856-8156-65fbc2c78e57" />
+        </GITable>
+      </row>
+    </GIDesign>
+    <MUIWorkspace>
+      <row IsPortal="0" WorkspaceID="d5cbc4c3-5f8b-40da-80c9-49897f1f74b8" Order="147" Title="Receivables" Icon="add_circle" AreaID="338edf81-5456-4735-8601-b213458e93fe" ScreenID="WSAR0000" IsSystem="0">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+      <row IsPortal="0" WorkspaceID="d5cbc4c3-5f8b-40da-80c9-49897f1f74b8" Order="147" Title="Receivables" Icon="add_circle" AreaID="338edf81-5456-4735-8601-b213458e93fe" ScreenID="WSAR0000" IsSystem="0">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+    </MUIWorkspace>
+    <MUISubcategory>
+      <row IsPortal="1" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="38d13a6e-3076-42fb-9fce-62fa33897da6" Order="64" Name="Transactions" Icon="" IsSystem="0" />
+    </MUISubcategory>
+    <MUIArea>
+      <row IsPortal="0" AreaID="338edf81-5456-4735-8601-b213458e93fe" Order="10" Name="Financials" />
+      <row IsPortal="0" AreaID="338edf81-5456-4735-8601-b213458e93fe" Order="10" Name="Financials" />
+    </MUIArea>
+  </data>
+</data-set>

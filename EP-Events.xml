@@ -1,0 +1,307 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="816e201b-6ca5-4bb3-9186-15eda8d55a66" Name="EP-Events" FilterColCount="3" PageSize="0" ExportTop="0" PrimaryScreenIDNew="CR306030" NewRecordCreationEnabled="1" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" RowStyleFormula="=IIf( DateDiff( 'nt', Now(), [CRActivity.EndDate] ) &lt;= 0 And [CRActivity.UIStatus] = 'OP',  'red0', 'default')" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="CRActivity" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIFilter LineNbr="1" IsActive="1" Name="Employee" FieldName="CRActivity.ownerID" DataType="string" DisplayName="Employee" IsExpression="0" DefaultValue="@me" ColSpan="1" Required="0" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="CRActivity.noteID" />
+        <GINavigationScreen Link="EP203000" LineNbr="4" SortOrder="4" WindowMode="W" IsActive="1" NoteID="19ae7474-356a-4370-9558-34ce4ab013a8">
+          <GINavigationParameter LineNbr="1" FieldName="AcctCD" ParameterName="EPEmployee.acctCD" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="CR306030" LineNbr="3" SortOrder="3" WindowMode="L" IsActive="1" Icon="visibility" NoteID="62426699-8182-4810-b76b-2b9b4f05ad5e">
+          <GINavigationParameter LineNbr="1" FieldName="NoteID" ParameterName="CRActivity.noteID" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="CR306030" LineNbr="2" SortOrder="2" WindowMode="N" IsActive="1" NoteID="e7db4535-6e06-4769-b5e8-d04f9a071700">
+          <GINavigationParameter LineNbr="1" FieldName="NoteID" ParameterName="CRActivity.noteID" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="CR306030" LineNbr="1" SortOrder="1" WindowMode="I" IsActive="1" Icon="event" NoteID="988e467d-abb7-4fe9-b90f-cd7ce34c411e">
+          <GINavigationParameter LineNbr="1" FieldName="NoteID" ParameterName="CRActivity.NoteID" IsExpression="0" />
+        </GINavigationScreen>
+        <GISort LineNbr="1" IsActive="1" DataFieldName="CRActivity.startDate" SortOrder="A" />
+        <GITable Alias="EPEventCategory" Name="PX.Objects.EP.EPEventCategory" Type="0">
+          <GIResult LineNbr="16" SortOrder="14" IsActive="1" Field="style" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="aae54030-d565-4a4b-966d-efe15e55d3e6" />
+        </GITable>
+        <GITable Alias="EPEmployee" Name="PX.Objects.EP.EPEmployee" Type="0" />
+        <GITable Alias="EPAttendee" Name="PX.Objects.EP.EPAttendee" Type="0">
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="invitation" Caption="Invitation Status" IsVisible="1" DefaultNav="1" QuickFilter="1" FastFilter="0" RowID="562c1708-90cd-4c43-bcb4-be34da10e8fd" />
+        </GITable>
+        <GITable Alias="CRReminder" Name="PX.Objects.CR.CRReminder" Type="0">
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="reminderIcon" Caption="Reminder" Width="20" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="197dcc72-f230-4808-b620-31134a7a887f" />
+        </GITable>
+        <GITable Alias="CRActivity" Name="PX.Objects.CR.CRActivity" Type="0">
+          <GIRelation LineNbr="4" ChildTable="EPEventCategory" IsActive="1" JoinType="L">
+            <GIOn LineNbr="4" ParentField="categoryID" Condition="E" ChildField="categoryID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="3" ChildTable="EPEmployee" IsActive="1" JoinType="L">
+            <GIOn LineNbr="3" ParentField="ownerID" Condition="E" ChildField="defContactID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="2" ChildTable="CRReminder" IsActive="1" JoinType="L">
+            <GIOn LineNbr="2" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="1" ChildTable="EPAttendee" IsActive="1" JoinType="L">
+            <GIOn LineNbr="3" ParentField="=Null" Condition="E" ChildField="contactID" CloseBrackets=")" Operation="A" />
+            <GIOn LineNbr="2" OpenBrackets="(" ParentField="[Employee]" Condition="E" ChildField="contactID" Operation="O" />
+            <GIOn LineNbr="1" ParentField="noteID" Condition="E" ChildField="eventNoteID" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="19" SortOrder="13" IsActive="1" Field="source" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="be032d6c-4062-445d-92b5-373680e84d7b" />
+          <GIResult LineNbr="18" SortOrder="16" IsActive="1" Field="startDate_Time" Caption="StartTimeTime" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="ce180ff5-474d-4fee-98da-54812c03037e" />
+          <GIResult LineNbr="17" SortOrder="15" IsActive="1" Field="location" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="337ae8e1-08f1-417b-a3d5-5894df722319" />
+          <GIResult LineNbr="15" SortOrder="12" IsActive="1" Field="categoryID" StyleFormula="=[EPEventCategory.Style]" IsVisible="1" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="86f7f51f-2c4e-4e0a-b9ae-75004f1a0a04" />
+          <GIResult LineNbr="13" SortOrder="11" IsActive="1" Field="noteID" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="49d11f68-9970-490a-b166-356b4803a1d3" />
+          <GIResult LineNbr="12" SortOrder="10" IsActive="1" Field="ownerID_description" Caption="Owner" IsVisible="1" DefaultNav="0" NavigationNbr="4" QuickFilter="0" FastFilter="1" RowID="be6b0c21-f125-45da-90ee-ff4693d54f35" />
+          <GIResult LineNbr="10" SortOrder="9" IsActive="1" Field="endDate" Caption="End Time" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="6a274d52-29e3-410d-8fb1-8dd0f023599f" />
+          <GIResult LineNbr="9" SortOrder="8" IsActive="1" Field="allDay" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a903cf3f-ada9-423d-9f19-75bd6c31869e" />
+          <GIResult LineNbr="7" SortOrder="7" IsActive="1" Field="startDate" Caption="Start Time" IsVisible="1" DefaultNav="1" QuickFilter="1" FastFilter="0" RowID="83ec5cca-346c-42cb-95bd-509daef2f9d2" />
+          <GIResult LineNbr="6" SortOrder="6" IsActive="1" Field="dayOfWeek" Caption="Day" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="55dda317-80b8-4d1d-b2e8-e1078000b587" />
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="uistatus" Caption="Event Status" IsVisible="1" DefaultNav="1" QuickFilter="1" FastFilter="0" RowID="2b4df6fc-c10e-484e-bbab-d935d8e264a8" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="subject" IsVisible="1" DefaultNav="0" NavigationNbr="2" QuickFilter="0" FastFilter="1" RowID="3685fb97-3c4e-4c52-aeb0-58ad954baabe" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="priorityIcon" Width="20" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="544b1566-fc1c-467f-9ad3-8cabf2bca8e3" />
+        </GITable>
+        <GIWhere LineNbr="4" IsActive="1" DataFieldName="[Employee]" Condition="NU" IsExpression="0" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="CRActivity.ownerID" Condition="E" IsExpression="0" Value1="[Employee]" Operation="O" />
+        <GIWhere LineNbr="2" IsActive="1" OpenBrackets="(" DataFieldName="EPAttendee.contactID" Condition="E" IsExpression="0" Value1="[Employee]" Operation="O" />
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="CRActivity.classID" Condition="E" IsExpression="1" Value1="1" Operation="A" />
+        <SiteMap linkname="toDesignById">
+          <row Position="192" Title="Events" Url="~/GenericInquiry/GenericInquiry.aspx?id=816e201b-6ca5-4bb3-9186-15eda8d55a66" ScreenID="EP4041PL" NodeID="9d8a36e6-4521-4be7-94e1-9896f601135b" ParentID="4888b395-cb74-4cbc-b2c2-a421ebf621c2" SelectedUI="E">
+            <ListEntryPoint EntryScreenID="CR306030" IsActive="1" />
+            <FilterHeader FilterID="62775ead-0000-0000-0000-000000000000" UserName="admin" ViewName="Results" FilterName="Today" IsDefault="1" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="53304">
+              <FilterRow FilterRowNbr="12" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="4" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="11" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="2" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="10" OpenBrackets="1" DataField="EPAttendee_invitation" Condition="0" ValueSt="1" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="9" OpenBrackets="0" DataField="CRActivity_uistatus" Condition="0" ValueSt="CD" ValueSt2="" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="8" OpenBrackets="1" DataField="CRActivity_uistatus" Condition="0" ValueSt="OP" ValueSt2="" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="7" OpenBrackets="0" DataField="CRActivity_endDate" Condition="3" ValueSt="@Today" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="CRActivity_startDate" Condition="5" ValueSt="@Today+1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="202ff156-0000-0000-0000-000000000000" UserName="admin" ViewName="Results" FilterName="This Week" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="53305">
+              <FilterRow FilterRowNbr="12" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="4" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="11" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="2" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="10" OpenBrackets="1" DataField="EPAttendee_invitation" Condition="0" ValueSt="1" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="9" OpenBrackets="0" DataField="CRActivity_dayOfWeek" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="8" OpenBrackets="0" DataField="CRActivity_uistatus" Condition="0" ValueSt="CD" ValueSt2="" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="7" OpenBrackets="1" DataField="CRActivity_uistatus" Condition="0" ValueSt="OP" ValueSt2="" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="6" OpenBrackets="0" DataField="CRActivity_endDate" Condition="3" ValueSt="@WeekStart" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="5" OpenBrackets="0" DataField="CRActivity_startDate" Condition="5" ValueSt="@WeekEnd" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="5fafcf47-0000-0000-0000-000000000000" UserName="admin" ViewName="Results" FilterName="This Month" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="53306">
+              <FilterRow FilterRowNbr="12" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="4" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="11" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="2" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="10" OpenBrackets="1" DataField="EPAttendee_invitation" Condition="0" ValueSt="1" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="7" OpenBrackets="0" DataField="CRActivity_uistatus" Condition="0" ValueSt="CD" ValueSt2="" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="6" OpenBrackets="1" DataField="CRActivity_uistatus" Condition="0" ValueSt="OP" ValueSt2="" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="5" OpenBrackets="0" DataField="CRActivity_endDate" Condition="3" ValueSt="@MonthStart" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="CRActivity_startDate" Condition="5" ValueSt="@MonthEnd" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="0e89570f-0000-0000-0000-000000000000" UserName="admin" ViewName="Results" FilterName="Next Month" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="53308">
+              <FilterRow FilterRowNbr="12" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="4" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="11" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="2" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="10" OpenBrackets="1" DataField="EPAttendee_invitation" Condition="0" ValueSt="1" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="7" OpenBrackets="0" DataField="CRActivity_uistatus" Condition="0" ValueSt="CD" ValueSt2="" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="6" OpenBrackets="1" DataField="CRActivity_uistatus" Condition="0" ValueSt="OP" ValueSt2="" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="5" OpenBrackets="0" DataField="CRActivity_endDate" Condition="3" ValueSt="@MonthStart + 1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="CRActivity_startDate" Condition="5" ValueSt="@MonthEnd + 1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="6f343706-0000-0000-0000-000000000000" UserName="admin" ViewName="Results" FilterName="Next Week" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="53307">
+              <FilterRow FilterRowNbr="12" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="4" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="11" OpenBrackets="0" DataField="EPAttendee_invitation" Condition="0" ValueSt="2" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="10" OpenBrackets="1" DataField="EPAttendee_invitation" Condition="0" ValueSt="1" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="9" OpenBrackets="0" DataField="CRActivity_dayOfWeek" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="8" OpenBrackets="0" DataField="CRActivity_uistatus" Condition="0" ValueSt="CD" ValueSt2="" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="7" OpenBrackets="1" DataField="CRActivity_uistatus" Condition="0" ValueSt="OP" ValueSt2="" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="6" OpenBrackets="0" DataField="CRActivity_endDate" Condition="3" ValueSt="@WeekStart + 1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="5" OpenBrackets="0" DataField="CRActivity_startDate" Condition="5" ValueSt="@WeekEnd + 1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <MUIScreen IsPortal="0" WorkspaceID="244fab62-7acc-4ffd-8367-569493194460" Order="15" SubcategoryID="46b08944-943b-4cca-8bc5-d0fa768be584">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+        <SiteMap linkname="to1Screen">
+          <row Position="1001" Title="Event" Url="~/Pages/CR/CR306030.aspx" NodeID="1eb2ef49-e11a-40df-900d-a325f0c715ac" ParentID="84351bc9-bf6c-48b5-9dea-f8207283b64a" SelectedUI="E">
+            <MUIScreen IsPortal="0" WorkspaceID="244fab62-7acc-4ffd-8367-569493194460" Order="15" SubcategoryID="46b08944-943b-4cca-8bc5-d0fa768be584">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+    </GIDesign>
+    <MUIWorkspace>
+      <row IsPortal="0" WorkspaceID="244fab62-7acc-4ffd-8367-569493194460" Order="59" Title="Time and Expenses" Icon="calendar" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSEP0000" IsSystem="0">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+    </MUIWorkspace>
+    <MUISubcategory>
+      <row IsPortal="0" SubcategoryID="46b08944-943b-4cca-8bc5-d0fa768be584" Order="192" Name="Tasks" Icon="" IsSystem="0" />
+    </MUISubcategory>
+    <MUIArea>
+      <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+    </MUIArea>
+  </data>
+</data-set>

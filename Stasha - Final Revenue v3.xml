@@ -1,0 +1,558 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="84bb88b7-0299-4438-a738-3c194c5c476f" Name="Stasha - Final Revenue v3" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GITable Alias="StashaRevenueReportv31" Name="ee951f8c-997a-414d-8d6b-ffcea9c2e2be" Type="1">
+          <GIRelation LineNbr="1" ChildTable="StashaRevenueReportv3" IsActive="1" JoinType="L">
+            <GIOn LineNbr="2" ParentField="SOOrder_orderNbr" Condition="E" ChildField="SOLine_orderNbr" Operation="A" />
+            <GIOn LineNbr="1" ParentField="SOOrder_orderType" Condition="E" ChildField="SOLine_orderType" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="11" SortOrder="11" IsActive="1" Field="=[StashaRevenueReportv3.SOLine_curyExtPrice]-[StashaRevenueReportv31.SOOrder_curyDiscTot]" SchemaField="StashaRevenueReportv3.SOLine_curyExtPrice" Caption="Net Sales Incl Discounts" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="901ffcba-5f53-4d17-ae70-7a325c6c3979" />
+          <GIResult LineNbr="10" SortOrder="10" IsActive="1" Field="=1" Caption="Order Number Count" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="70304166-59f4-4060-b867-4d8668d6698b" />
+          <GIResult LineNbr="9" SortOrder="9" IsActive="1" Field="=[StashaRevenueReportv3.SOLine_curyExtPrice]-[StashaRevenueReportv31.SOOrder_curyDiscTot]+[StashaRevenueReportv31.SOOrder_curyFreightTot]+[StashaRevenueReportv31.SOOrder_curyTaxTotal]" SchemaField="StashaRevenueReportv3.SOLine_curyExtPrice" Caption="Gross Sales" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="1732d3bc-e845-49ad-a87f-0a457ba4aeb6" />
+          <GIResult LineNbr="8" SortOrder="8" IsActive="1" Field="SOOrder_curyTaxTotal" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="c2ed9f46-a81f-4f47-8456-16c8e159b7a5" />
+          <GIResult LineNbr="7" SortOrder="7" IsActive="1" Field="SOOrder_curyFreightTot" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="1a2ea792-9d56-4bab-ad3f-0278688d79b0" />
+          <GIResult LineNbr="6" SortOrder="6" IsActive="1" Field="SOOrder_curyDiscTot" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="8afa3703-82a9-4c1c-940d-9aeea812900c" />
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="SOOrder_orderDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f24fe46c-d17a-40f1-b557-5e0041e2805c" />
+        </GITable>
+        <GITable Alias="StashaRevenueReportv3" Name="1508989e-2502-420a-97ff-4b06d9d7c00c" Type="1">
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="SOLine_curyExtPrice" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="0c206ec0-3ae4-4756-a09c-3bd4904c0255" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="SOLine_orderNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9918ed56-8e0f-4112-b325-a6937a5fd89c" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="SOLine_orderType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="04c149c1-e5d6-47d8-bcf8-682409c1682e" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Caption="Adjusted Branch ID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5dd76a8d-c229-4e42-ac03-0835d82637b4" />
+        </GITable>
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="StashaRevenueReportv3.SOLine_curyExtPrice" Condition="NE" IsExpression="0" Value1="='0.00'" Operation="A" />
+        <SiteMap linkname="toDesignById">
+          <row Title="Final Revenue Report v3" Url="~/GenericInquiry/GenericInquiry.aspx?id=84bb88b7-0299-4438-a738-3c194c5c476f" ScreenID="GI955128" NodeID="8dd70070-c441-436a-a9b9-c76a07e05f09" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <FilterHeader FilterID="0fc3f9da-b968-f111-bb10-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="FY48 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="59">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2026" ValueSt2="06/07/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2026" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="cfadfa5c-b968-f111-bb10-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="FY48 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="58">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="06/07/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="d47cf6ed-b868-f111-bb10-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="FY47 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="57">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="f46f5fea-b768-f111-bb10-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="FY47 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="56">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2025" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2025" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="3e2229fe-a85e-f111-bb10-0affe7cff0d1" UserName="akornsey@fedcoseeds.com" ViewName="Results" FilterName="6.2.26" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="53" RefNoteID="422229fe-a85e-f111-bb10-0affe7cff0d1">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="06/30/2026" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="poe" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="ogs" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000455" Name="422229fe-a85e-f111-bb10-0affe7cff0d1">
+                <PivotField PivotFieldID="2115" Type="1" Expression="=[StashaRevenueReportv3_SOLine_OrderType]" Transformation="" Order="1" Caption="Order Type" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="729a502a-a95e-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2114" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyTaxTotal]" Transformation="" Order="4" Caption="Tax Total" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="709a502a-a95e-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2113" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyFreightTot]" Transformation="" Order="3" Caption="Freight Total" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="fa3d0624-a95e-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2112" Type="0" Expression="=[StashaRevenueReportv31_Formula1732d3bce84549ada87f0a457ba4aeb6]" Transformation="" Order="2" Caption="Gross Sales" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="ec3d0624-a95e-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2111" Type="0" Expression="=[StashaRevenueReportv3_SOLine_curyExtPrice]" Transformation="" Order="1" Caption="Ext. Price" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="e03d0624-a95e-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2110" Type="2" Expression="=[StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644]" Transformation="" Order="1" Caption="Adjusted Branch ID" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="13a5301d-a95e-f111-bb10-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="78056884-a853-f111-bb10-0affe7cff0d1" UserName="akornsey@fedcoseeds.com" ViewName="Results" FilterName="FY48 Sales YTD" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="52" RefNoteID="7c056884-a853-f111-bb10-0affe7cff0d1">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="ogs" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025 00:00:00" ValueSt2="06/30/2026 00:00:00" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000446" Name="7c056884-a853-f111-bb10-0affe7cff0d1">
+                <PivotField PivotFieldID="2088" Type="0" Expression="=[StashaRevenueReportv31_Formula1732d3bce84549ada87f0a457ba4aeb6]" Transformation="" Order="5" Caption="Gross Sales" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="c2aec3e4-a853-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2086" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyTaxTotal]" Transformation="" Order="3" Caption="Tax Total" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="b6ca85a8-a853-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2085" Type="0" Expression="=[StashaRevenueReportv31_Formula901ffcba5f534d17ae707a325c6c3979]" Transformation="" Order="2" Caption="Net Sales Incl Discounts" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="adca85a8-a853-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2084" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyFreightTot]" Transformation="" Order="1" Caption="Freight Total" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="fbd677a2-a853-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2083" Type="2" Expression="=[StashaRevenueReportv3_SOLine_OrderType]" Transformation="" Order="1" Caption="Order Type" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="8e5c6096-a853-f111-bb10-0affe7cff0d1" />
+                <PivotField PivotFieldID="2082" Type="0" Expression="=[StashaRevenueReportv3_SOLine_curyExtPrice]" Transformation="" Order="4" Caption="Ext. Price" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="6e1b6390-a853-f111-bb10-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="9ccc44c7-414d-f111-bb0e-0affe7cff0d1" UserName="courtney@fedcoseeds.com" ViewName="Results" FilterName="Seeds FY47 LFL YTD" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="51" RefNoteID="db8854cd-414d-f111-bb0e-0affe7cff0d1">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="05/11/2025" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000442" Name="db8854cd-414d-f111-bb0e-0affe7cff0d1" />
+            </FilterHeader>
+            <FilterHeader FilterID="5ac022af-414d-f111-bb0e-0affe7cff0d1" UserName="courtney@fedcoseeds.com" ViewName="Results" FilterName="Seeds FY48 YTD Summary" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="50" RefNoteID="5fc022af-414d-f111-bb0e-0affe7cff0d1">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="@Today" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000441" Name="5fc022af-414d-f111-bb0e-0affe7cff0d1">
+                <PivotField PivotFieldID="2065" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyTaxTotal]" Transformation="" Order="7" Caption="Tax Total" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="9ac7f523-434d-f111-bb0e-0affe7cff0d1" />
+                <PivotField PivotFieldID="2063" Type="0" Expression="=[StashaRevenueReportv31_Formula7030416659f44060b8674d8668d6698b]" Transformation="" Order="6" Caption="Order Number Count" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="d48af91d-434d-f111-bb0e-0affe7cff0d1" />
+                <PivotField PivotFieldID="2061" Type="0" Expression="=[StashaRevenueReportv31_Formula901ffcba5f534d17ae707a325c6c3979]" Transformation="" Order="5" Caption="Net Sales Incl Discounts" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="176efa17-434d-f111-bb0e-0affe7cff0d1" />
+                <PivotField PivotFieldID="2060" Type="0" Expression="=[StashaRevenueReportv31_Formula1732d3bce84549ada87f0a457ba4aeb6]" Transformation="" Order="4" Caption="Gross Sales" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="0c6efa17-434d-f111-bb0e-0affe7cff0d1" />
+                <PivotField PivotFieldID="2059" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyFreightTot]" Transformation="" Order="3" Caption="Freight Total" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="096efa17-434d-f111-bb0e-0affe7cff0d1" />
+                <PivotField PivotFieldID="2058" Type="0" Expression="=[StashaRevenueReportv3_SOLine_curyExtPrice]" Transformation="" Order="2" Caption="Ext. Price" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="066efa17-434d-f111-bb0e-0affe7cff0d1" />
+                <PivotField PivotFieldID="2057" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyDiscTot]" Transformation="" Order="1" Caption="Document Discounts" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="5e1cfc11-434d-f111-bb0e-0affe7cff0d1" />
+                <PivotField PivotFieldID="2056" Type="2" Expression="=[StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644]" Transformation="" Order="1" Caption="Adjusted Branch ID" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="e1a3fd0b-434d-f111-bb0e-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="c2902ca3-504a-f111-bb0d-0affe7cff0d1" UserName="akornsey@fedcoseeds.com" ViewName="Results" FilterName="JG Daily Sales IN" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="49" RefNoteID="c6902ca3-504a-f111-bb0d-0affe7cff0d1">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2025" ValueSt2="06/30/2026" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_orderType" Condition="0" ValueSt="IN" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="ogs" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000440" Name="c6902ca3-504a-f111-bb0d-0affe7cff0d1">
+                <PivotField PivotFieldID="2055" Type="0" Expression="=[StashaRevenueReportv31_Formula1732d3bce84549ada87f0a457ba4aeb6]" Transformation="" Order="2" Caption="Gross Sales" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="54cf26af-504a-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2054" Type="0" Expression="=[StashaRevenueReportv3_SOLine_OrderNbr]" Transformation="" Order="1" Caption="Order Nbr." Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="1dcf26af-504a-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2053" Type="2" Expression="=[StashaRevenueReportv31_SOOrder_orderDate]" Transformation="" Order="1" Caption="Date" Aggregate="4" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="1" Collapsed="0" Width="100" NullLabel="0" NoteID="b69d29a9-504a-f111-bb0d-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="4cd0059a-294a-f111-bb0d-0affe7cff0d1" UserName="akornsey@fedcoseeds.com" ViewName="Results" FilterName="JG Daily Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="48" RefNoteID="51d0059a-294a-f111-bb0d-0affe7cff0d1">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2025" ValueSt2="6/1/2026" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_orderType" Condition="1" ValueSt="IN" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="ogs" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000439" Name="51d0059a-294a-f111-bb0d-0affe7cff0d1">
+                <PivotField PivotFieldID="2052" Type="0" Expression="=[StashaRevenueReportv31_Formula1732d3bce84549ada87f0a457ba4aeb6]" Transformation="" Order="2" Caption="Gross Sales" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="56e718b8-294a-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2051" Type="0" Expression="=[StashaRevenueReportv3_SOLine_OrderNbr]" Transformation="" Order="1" Caption="Order Nbr." Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="45cf1cb2-294a-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2050" Type="2" Expression="=[StashaRevenueReportv31_SOOrder_orderDate]" Transformation="" Order="1" Caption="Date" Aggregate="4" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="1" Collapsed="0" Width="100" NoteID="149d0da0-294a-f111-bb0d-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="f79eb3a9-274a-f111-bb0d-0affe7cff0d1" UserName="akornsey@fedcoseeds.com" ViewName="Results" FilterName="JG Daily Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="47">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2025" ValueSt2="6/30/2026" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_orderType" Condition="0" ValueSt="IN" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="ogs" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="f72dec86-b847-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Bulbs FY48 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="46">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2026" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2026" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="9b9bef80-b847-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Bulbs FY48 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="45">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="57c37956-b847-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Bulbs FY47 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="44">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2025" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2025" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="28e46e44-b847-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Bulbs FY47 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="43">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="efbb620e-ab47-f111-bb0d-0affe7cff0d1" UserName="jgoff@fedcoseeds.com" ViewName="Results" FilterName="OGS YTD Walk-In Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="42">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_orderType" Condition="0" ValueSt="IN" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2025" ValueSt2="@Today" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="1a458fd2-aa47-f111-bb0d-0affe7cff0d1" UserName="jgoff@fedcoseeds.com" ViewName="Results" FilterName="OGS YTD Web Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="41">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_orderType" Condition="9" ValueSt="IN" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2025" ValueSt2="@Today" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="3a11bddc-d644-f111-bb0d-0affe7cff0d1" UserName="courtney@fedcoseeds.com" ViewName="Results" FilterName="Seeds FY48 Pivot" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="40" RefNoteID="3e11bddc-d644-f111-bb0d-0affe7cff0d1">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="2" ValueSt="07/01/2025" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="6" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000430" Name="3e11bddc-d644-f111-bb0d-0affe7cff0d1">
+                <PivotField PivotFieldID="2010" Type="0" Expression="=[StashaRevenueReportv3_SOLine_OrderNbr]" Transformation="" Order="1" Caption="Order Nbr." Aggregate="6" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="05ce5684-d744-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2009" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyTaxTotal]" Transformation="" Order="7" Caption="Tax Total" Aggregate="0" Format="$###,###,###.##" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="ec8aa30c-d744-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2008" Type="0" Expression="=[StashaRevenueReportv31_Formula7030416659f44060b8674d8668d6698b]" Transformation="" Order="6" Caption="Order Number Count" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="489fa906-d744-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2006" Type="0" Expression="=[StashaRevenueReportv31_Formula901ffcba5f534d17ae707a325c6c3979]" Transformation="" Order="5" Caption="Net Sales Incl Discounts" Aggregate="0" Format="$###,###,###.##" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="f24db3fa-d644-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2005" Type="0" Expression="=[StashaRevenueReportv31_Formula1732d3bce84549ada87f0a457ba4aeb6]" Transformation="" Order="4" Caption="Gross Sales" Aggregate="0" Format="$###,###,###.##" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="ee4db3fa-d644-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2004" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyFreightTot]" Transformation="" Order="3" Caption="Freight Total" Aggregate="0" Format="$###,###,###.##" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="e84db3fa-d644-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="2003" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyDiscTot]" Transformation="" Order="2" Caption="Document Discounts" Aggregate="0" Format="$###,###,###.##" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="4269b9f4-d644-f111-bb0d-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="3561036b-d644-f111-bb0d-0affe7cff0d1" UserName="courtney@fedcoseeds.com" ViewName="Results" FilterName="Seeds FY48" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="39">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="2" ValueSt="07/01/2025" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="6" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+            </FilterHeader>
+            <FilterHeader FilterID="6af09e09-c443-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Bulbs Season TD 2025" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="38">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="01/01/2025" ValueSt2="@Today-365" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="f4a580df-c343-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Bulbs Season 2026" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="36">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="04/01/2026" ValueSt2="@Today" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="c242ed57-6b42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="POE FY48 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="35">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2026" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2026" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="POE" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="5aedb14b-6b42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="POE FY48 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="34">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="POE" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="d4b3e832-6b42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="TREES FY48 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="33">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2026" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2026" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="e7c0e820-6b42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="TREES FY48 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="32">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="ef4bb71a-6b42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="OGS FY48 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="31">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2026" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2026" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="b3d4c40e-6b42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="OGS FY48 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="30">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="04/30/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="246d09b4-6a42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Seeds FY48 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="29">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2026" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2026" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="a003778f-6a42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Seeds FY48 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="28">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="05/31/2026" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="@Today-1" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="ded22077-6a42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="POE FY47 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="27">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2025" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2025" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="POE" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="7126e76a-6a42-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="POE FY47 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="26">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="POE" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="43b6e89f-6942-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Trees FY47 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="25">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2025" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2025" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="15c4d893-6942-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Trees FY47 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="24">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="15d96081-6942-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="OGS FY47 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="23">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="05/01/2025" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="06/01/2025" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="a0633975-6942-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="OGS FY47 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="22">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="96d7b262-6942-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Seeds FY47 YTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="21">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2024" ValueSt2="05/31/2025" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2024" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="ca31a84a-6942-f111-bb0d-0affe7cff0d1" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Seeds FY47 MTD" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="20">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="6/1/2025" ValueSt2="@Today-366" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="7fdc2e6b-963a-f111-bb0d-0affe7cff0d1" UserName="jgoff@fedcoseeds.com" ViewName="Results" FilterName="Bulbs YTD Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="19">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2025" ValueSt2="@Today" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="Bulbs" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="80c728e0-4537-f111-bb0d-0affe7cff0d1" UserName="akornsey@fedcoseeds.com" ViewName="Results" FilterName="FY48 All" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="18" RefNoteID="85c728e0-4537-f111-bb0d-0affe7cff0d1">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="2" ValueSt="06/30/2024 00:00:00" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000423" Name="85c728e0-4537-f111-bb0d-0affe7cff0d1">
+                <PivotField PivotFieldID="1989" Type="2" Expression="=[StashaRevenueReportv3_SOLine_OrderType]" Transformation="" Order="1" Caption="Order Type" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c252e104-4637-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1988" Type="0" Expression="=[StashaRevenueReportv31_Formula1732d3bce84549ada87f0a457ba4aeb6]" Transformation="" Order="1" Caption="Gross Sales" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="6a52e104-4637-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1987" Type="1" Expression="=[StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644]" Transformation="" Order="1" Caption="Adjusted Branch ID" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="455bdffe-4537-f111-bb0d-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="6e799555-4934-f111-bb0d-0affe7cff0d1" UserName="akornsey@fedcoseeds.com" ViewName="Results" FilterName="OGS FY48" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="17" RefNoteID="74799555-4934-f111-bb0d-0affe7cff0d1">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="07/01/2025" ValueSt2="06/30/2026" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="ogs" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <PivotTable ScreenID="GI955128" PivotTableID="1000421" Name="74799555-4934-f111-bb0d-0affe7cff0d1">
+                <PivotField PivotFieldID="1984" Type="0" Expression="=[StashaRevenueReportv3_SOLine_OrderNbr]" Transformation="" Order="1" Caption="Order Nbr." Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="c7bda473-4934-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1983" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyTaxTotal]" Transformation="" Order="4" Caption="Tax Total" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="92d89c6d-4934-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1982" Type="0" Expression="=[StashaRevenueReportv31_Formula1732d3bce84549ada87f0a457ba4aeb6]" Transformation="" Order="5" Caption="Gross Sales" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="3187a067-4934-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1981" Type="0" Expression="=[StashaRevenueReportv31_SOOrder_curyFreightTot]" Transformation="" Order="3" Caption="Freight Total" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="1a87a067-4934-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1980" Type="0" Expression="=[StashaRevenueReportv3_SOLine_curyExtPrice]" Transformation="" Order="2" Caption="Ext. Price" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="9f86a067-4934-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1979" Type="2" Expression="=[StashaRevenueReportv3_SOLine_OrderType]" Transformation="" Order="1" Caption="Order Type" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="34969361-4934-f111-bb0d-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="38f14eed-1534-f111-bb0d-0affe7cff0d1" UserName="jgoff@fedcoseeds.com" ViewName="Results" FilterName="POE FY47 YTD Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="16">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2024" ValueSt2="@Today-365" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="POE" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="6ba83ecf-1534-f111-bb0d-0affe7cff0d1" UserName="jgoff@fedcoseeds.com" ViewName="Results" FilterName="POE YTD Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="15">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2025" ValueSt2="@Today" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="POE" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="8bdc908c-1334-f111-bb0d-0affe7cff0d1" UserName="jgoff@fedcoseeds.com" ViewName="Results" FilterName="OGS FY47 YTD Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="13">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2024" ValueSt2="@Today-365" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="a410c4ea-1234-f111-bb0d-0affe7cff0d1" UserName="jgoff@fedcoseeds.com" ViewName="Results" FilterName="OGS YTD Sales" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="12">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaRevenueReportv31_SOOrder_orderDate" Condition="10" ValueSt="7/1/2025" ValueSt2="@Today" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaRevenueReportv3_SOLine_Formulaa977164b6c8a4e1abe70804e6dded644" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <MUIScreen IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="796442" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+      <row DesignID="ee951f8c-997a-414d-8d6b-ffcea9c2e2be" Name="Stasha - Revenue Report v 3.1" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="2" IsActive="1" DataFieldName="SOOrder.orderNbr" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="SOOrder.orderType" />
+        <GITable Alias="SOOrder" Name="PX.Objects.SO.SOOrder" Type="0">
+          <GIResult LineNbr="7" SortOrder="7" IsActive="1" Field="orderDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="afbe32a9-c178-4d40-a614-04d257e6ba26" />
+          <GIResult LineNbr="6" SortOrder="6" IsActive="1" Field="curyTaxTotal" IsVisible="1" DefaultNav="1" AggregateFunction="SUM" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="7abb50b5-c628-4287-a30f-de457ead48c2" />
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="curyFreightTot" IsVisible="1" DefaultNav="1" AggregateFunction="SUM" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="c78bc965-e85b-4aec-bf12-73ddd730b7f1" />
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="curyDiscTot" IsVisible="1" DefaultNav="1" AggregateFunction="SUM" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="00f1dde0-d026-41fb-9b32-138274bb5d50" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="status" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="74fe7cd4-e9cc-4748-9fb5-66464d7bddb6" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="orderNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0e7b08e3-33ec-481a-9757-d5af3d58ab08" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="orderType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="745bd55c-23aa-46c3-9132-554e499863f4" />
+        </GITable>
+        <GIWhere LineNbr="7" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="1" Value1="SO" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="6" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="1" Value1="IN" Operation="O" />
+        <GIWhere LineNbr="5" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="1" Value1="GO" Operation="O" />
+        <GIWhere LineNbr="4" IsActive="1" OpenBrackets="(" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="1" Value1="DP" Operation="O" />
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="SOOrder.status" Condition="NE" IsExpression="1" Value1="D" Operation="A" />
+        <GIWhere LineNbr="2" IsActive="1" DataFieldName="SOOrder.status" Condition="NE" IsExpression="1" Value1="L" Operation="A" />
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="SOOrder.status" Condition="NE" IsExpression="1" Value1="V" Operation="A" />
+        <SiteMap linkname="toDesignById">
+          <row Title="SO Order Revenue Data" Url="~/GenericInquiry/GenericInquiry.aspx?id=ee951f8c-997a-414d-8d6b-ffcea9c2e2be" ScreenID="GI955127" NodeID="f891a33b-61b3-47f5-9084-8c0a3cf4e713" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <FilterHeader FilterID="777797d0-4834-f111-bb0d-0affe7cff0d1" UserName="akornsey@fedcoseeds.com" ViewName="Results" FilterName="FY48 Revenue" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="2" RefNoteID="7b7797d0-4834-f111-bb0d-0affe7cff0d1">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="SOOrder_orderDate" Condition="10" ValueSt="07/01/2025 00:00:00" ValueSt2="06/30/2026 00:00:00" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <PivotTable ScreenID="GI955127" PivotTableID="1000420" Name="7b7797d0-4834-f111-bb0d-0affe7cff0d1">
+                <PivotField PivotFieldID="1978" Type="1" Expression="=[SOOrder_OrderType]" Transformation="" Order="1" Caption="Order Type" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c5574e01-4934-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1977" Type="0" Expression="=[SOOrder_curyTaxTotal]" Transformation="" Order="2" Caption="Tax Total" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="40acb2e2-4834-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1976" Type="0" Expression="=[SOOrder_curyFreightTot]" Transformation="" Order="1" Caption="Freight Total" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="1aacb2e2-4834-f111-bb0d-0affe7cff0d1" />
+                <PivotField PivotFieldID="1975" Type="2" Expression="=[SOOrder_status]" Transformation="" Order="1" Caption="Status" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="562bb6dc-4834-f111-bb0d-0affe7cff0d1" />
+              </PivotTable>
+            </FilterHeader>
+            <MUIScreen IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="796432" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+      <row DesignID="1508989e-2502-420a-97ff-4b06d9d7c00c" Name="Stasha - Revenue Report v3" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="2" IsActive="1" DataFieldName="SOLine.orderNbr" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="SOLine.orderType" />
+        <GITable Alias="SOLine" Name="PX.Objects.SO.SOLine" Type="0">
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="=switch([SOLine.SiteID]&#x9;=&#x9;11150&#x9;,&#x9;'POE'&#x9;, [SOLine.SiteID]&#x9;=&#x9;9627&#x9;,&#x9;'BULBS'&#x9;, [SOLine.SiteID]&#x9;=&#x9;5753&#x9;,&#x9;'BULBS'&#x9;, [SOLine.SiteID]&#x9;=&#x9;10806&#x9;,&#x9;'POE'&#x9;, [SOLine.SiteID]&#x9;=&#x9;10793&#x9;,&#x9;'HEADOFFICE'&#x9;, [SOLine.SiteID]&#x9;=&#x9;5&#x9;,&#x9;'OGS'&#x9;, [SOLine.SiteID]&#x9;=&#x9;10811&#x9;,&#x9;'OGS'&#x9;, [SOLine.SiteID]&#x9;=&#x9;6968&#x9;,&#x9;'OGS'&#x9;, [SOLine.SiteID]&#x9;=&#x9;6950&#x9;,&#x9;'POE'&#x9;, [SOLine.SiteID]&#x9;=&#x9;10809&#x9;,&#x9;'POE'&#x9;, [SOLine.SiteID]&#x9;=&#x9;10803&#x9;,&#x9;'POE'&#x9;, [SOLine.SiteID]&#x9;=&#x9;6944&#x9;,&#x9;'TREES'&#x9;, [SOLine.SiteID]&#x9;=&#x9;9&#x9;,&#x9;'SEEDS'&#x9;, [SOLine.SiteID]&#x9;=&#x9;10813&#x9;,&#x9;'TREES'&#x9;, [SOLine.SiteID]&#x9;=&#x9;8&#x9;,&#x9;'TREES'&#x9;, [SOLine.SiteID]&#x9;=&#x9;9624&#x9;,&#x9;'TREES'&#x9;)" Caption="Adjusted Branch ID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a977164b-6c8a-4e1a-be70-804e6dded644" />
+          <GIResult LineNbr="4" SortOrder="2" IsActive="1" Field="orderNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="85e67ac9-6a25-49c9-8e70-bc8bc93dd2da" />
+          <GIResult LineNbr="3" SortOrder="4" IsActive="1" Field="curyExtPrice" IsVisible="1" DefaultNav="1" AggregateFunction="SUM" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="87e2abf9-dddb-4e05-9eb1-8ba07f74d02d" />
+          <GIResult LineNbr="2" SortOrder="3" IsActive="1" Field="inventoryID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0c226169-35c5-4913-b345-d58a2a0aa131" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="orderType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="432082c8-470c-4ce8-a1d1-a92ac5a006b8" />
+        </GITable>
+        <GIWhere LineNbr="16" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='12447'" Operation="A" />
+        <GIWhere LineNbr="15" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='2522'" Operation="A" />
+        <GIWhere LineNbr="14" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='237'" Operation="A" />
+        <GIWhere LineNbr="13" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='2521'" Operation="A" />
+        <GIWhere LineNbr="12" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='10327'" Operation="A" />
+        <GIWhere LineNbr="11" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='10328'" Operation="A" />
+        <GIWhere LineNbr="10" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='15340'" Operation="A" />
+        <GIWhere LineNbr="9" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='15681'" Operation="A" />
+        <GIWhere LineNbr="8" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='15322'" Operation="A" />
+        <GIWhere LineNbr="7" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='10331'" Operation="A" />
+        <GIWhere LineNbr="6" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='10330'" Operation="A" />
+        <GIWhere LineNbr="5" IsActive="1" DataFieldName="SOLine.inventoryID" Condition="NE" IsExpression="0" Value1="='10329'" Operation="A" />
+        <GIWhere LineNbr="4" IsActive="1" DataFieldName="SOLine.orderType" Condition="E" IsExpression="1" Value1="GO" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="SOLine.orderType" Condition="E" IsExpression="1" Value1="DP" Operation="O" />
+        <GIWhere LineNbr="2" IsActive="1" DataFieldName="SOLine.orderType" Condition="E" IsExpression="1" Value1="IN" Operation="O" />
+        <GIWhere LineNbr="1" IsActive="1" OpenBrackets="(" DataFieldName="SOLine.orderType" Condition="E" IsExpression="1" Value1="SO" Operation="O" />
+        <SiteMap linkname="toDesignById">
+          <row Title="SO Line Extended Price" Url="~/GenericInquiry/GenericInquiry.aspx?id=1508989e-2502-420a-97ff-4b06d9d7c00c" ScreenID="GI955126" NodeID="363b57e8-26ee-47fb-b40f-38b39f220ce1" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <MUIScreen IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="796422" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+    </GIDesign>
+    <MUIWorkspace>
+      <row IsPortal="1" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="5" Title="Data Views" Icon="poll" IsSystem="1">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+      <row IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="21.7373" Title="Data Views" Icon="poll" IsSystem="1">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+      <row IsPortal="1" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="5" Title="Data Views" Icon="poll" IsSystem="1">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+      <row IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="21.7373" Title="Data Views" Icon="poll" IsSystem="1">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+    </MUIWorkspace>
+    <MUISubcategory>
+      <row IsPortal="1" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="1" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+    </MUISubcategory>
+  </data>
+</data-set>

@@ -1,0 +1,410 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="0513901e-b336-4f40-befe-a6ff20ff65b6" Name="lunar - ar payment tests" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;">
+        <GITable Alias="DateInfo" Name="PX.SM.DateInfo" Type="0">
+          <GIResult LineNbr="209" SortOrder="208" IsActive="0" Field="=(CStr(Year(CDate([ARPayment.DocDate]))) + Right('00' + CStr(Floor(DayOfYear(CDate([ARPayment.DocDate])) / 7) + 1), 2))" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="70282102-c6c7-4dce-96b3-1f6c3e8af019" />
+          <GIResult LineNbr="208" SortOrder="207" IsActive="1" Field="weekEnding" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="60ebdf31-19ab-4d39-aefc-926c93221f2f" />
+        </GITable>
+        <GITable Alias="ARPayment" Name="PX.Objects.AR.ARPayment" Type="0">
+          <GIRelation LineNbr="1" ChildTable="DateInfo" IsActive="1" JoinType="I">
+            <GIOn LineNbr="1" ParentField="docDate" Condition="E" ChildField="date" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="207" SortOrder="206" IsActive="1" Field="wOAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5031d0b3-2b31-46ea-975b-2404accc95c7" />
+          <GIResult LineNbr="206" SortOrder="205" IsActive="1" Field="voided" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5268cba5-d832-4ae6-b156-3127f3be09f6" />
+          <GIResult LineNbr="205" SortOrder="204" IsActive="1" Field="voidAppl" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="14271702-58be-43b4-8738-7bc12b63427e" />
+          <GIResult LineNbr="204" SortOrder="203" IsActive="1" Field="updateNextNumber" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a66b4568-7223-452c-95c6-c9d849761c12" />
+          <GIResult LineNbr="203" SortOrder="202" IsActive="1" Field="unappliedBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="209affa5-358f-45a8-997c-30cb79aa326d" />
+          <GIResult LineNbr="202" SortOrder="201" IsActive="1" Field="tranPeriodID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f2af5710-a931-4648-a152-03f58647175b" />
+          <GIResult LineNbr="201" SortOrder="200" IsActive="1" Field="taxCalcMode" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5323e2d8-c0fa-4eed-a37c-cf4d61f8167e" />
+          <GIResult LineNbr="200" SortOrder="199" IsActive="1" Field="taskID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a5329d27-d1b9-4aee-8194-3ae538fb6788" />
+          <GIResult LineNbr="199" SortOrder="198" IsActive="1" Field="taskID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0f303511-a886-4a50-9093-ac678cb0844f" />
+          <GIResult LineNbr="198" SortOrder="197" IsActive="1" Field="syncLockReason" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d1df5467-f796-401d-8359-ed67e490d619" />
+          <GIResult LineNbr="197" SortOrder="196" IsActive="1" Field="syncLock" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c1673d34-a3e1-4cea-b83a-632432dbe423" />
+          <GIResult LineNbr="196" SortOrder="195" IsActive="1" Field="status" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="febe5cbc-ca05-4488-95ce-324b97227acf" />
+          <GIResult LineNbr="195" SortOrder="194" IsActive="1" Field="statementDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="3bb43c09-04fb-42bb-8a62-d78f170d7905" />
+          <GIResult LineNbr="194" SortOrder="193" IsActive="1" Field="sOApplAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4b395496-e284-41cb-a88c-0b03f78ce5b7" />
+          <GIResult LineNbr="193" SortOrder="192" IsActive="1" Field="settled" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="83160d0d-95b4-4cbd-a7d6-cbcf36fa8bd4" />
+          <GIResult LineNbr="192" SortOrder="191" IsActive="1" Field="selfVoidingDoc" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0e3c5b8c-dbfd-4ebe-9e8b-584dcab3f825" />
+          <GIResult LineNbr="191" SortOrder="190" IsActive="1" Field="selected" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e78eef7b-bf06-41f2-9126-47c60356ede4" />
+          <GIResult LineNbr="190" SortOrder="189" IsActive="1" Field="scheduleID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a9cb8591-5718-4be8-ba8e-cebf06a96448" />
+          <GIResult LineNbr="189" SortOrder="188" IsActive="1" Field="scheduled" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cc0bd83f-1220-45d5-b604-1d33a14f0014" />
+          <GIResult LineNbr="188" SortOrder="187" IsActive="1" Field="saveCard" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="3dfbd4e5-6272-4f00-bfb5-74382936c96a" />
+          <GIResult LineNbr="187" SortOrder="186" IsActive="1" Field="saveAccount" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9fe38b36-9ddb-416e-b3bf-e78e45a8151f" />
+          <GIResult LineNbr="186" SortOrder="185" IsActive="1" Field="salesPersonID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="37001ec2-d216-4eb0-9544-77ece821d314" />
+          <GIResult LineNbr="185" SortOrder="184" IsActive="1" Field="salesPersonID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="105680df-2ae2-45ee-89da-c9d18338ecb2" />
+          <GIResult LineNbr="184" SortOrder="183" IsActive="1" Field="roundDiff" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="de2881b3-2ce7-493c-8666-01806411b2f9" />
+          <GIResult LineNbr="183" SortOrder="182" IsActive="1" Field="rGOLAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1c1228db-3dee-4de5-b3a3-f90982990fc1" />
+          <GIResult LineNbr="182" SortOrder="181" IsActive="1" Field="retainedTaxTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7c9ba991-21ca-4da9-a4c0-a734ee18d700" />
+          <GIResult LineNbr="181" SortOrder="180" IsActive="1" Field="retainedDiscTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7dbe6161-79ca-4ce4-b290-8386aa174bba" />
+          <GIResult LineNbr="180" SortOrder="179" IsActive="1" Field="retainageUnreleasedAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="93c25434-14bd-42b2-92b0-406df3dbed92" />
+          <GIResult LineNbr="179" SortOrder="178" IsActive="1" Field="retainageUnpaidTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8f64dad7-3ca0-43cb-bdcb-bb6ab1edd099" />
+          <GIResult LineNbr="178" SortOrder="177" IsActive="1" Field="retainageTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1e27b45e-dfe6-4998-a7f4-1b35fe5497a2" />
+          <GIResult LineNbr="177" SortOrder="176" IsActive="1" Field="retainageSubID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b0e8715d-e320-47e7-b561-0a111f65ccd1" />
+          <GIResult LineNbr="176" SortOrder="175" IsActive="1" Field="retainageSubID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2691230e-66fc-4107-9328-24d970d94e36" />
+          <GIResult LineNbr="175" SortOrder="174" IsActive="1" Field="retainageReleased" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e0c2045f-f99c-4949-a1d4-d3cbc57cbab0" />
+          <GIResult LineNbr="174" SortOrder="173" IsActive="1" Field="retainagePaidTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8cf216bd-84fa-4477-86c2-ab9644a1f88b" />
+          <GIResult LineNbr="173" SortOrder="172" IsActive="1" Field="retainageApply" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="17e67748-0d24-4aae-b81c-0000565e7d8f" />
+          <GIResult LineNbr="172" SortOrder="171" IsActive="1" Field="retainageAcctID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f72ae72c-4d46-4bc7-ba05-a4e4431c31f4" />
+          <GIResult LineNbr="171" SortOrder="170" IsActive="1" Field="retainageAcctID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7e713d81-64d6-42e2-9fc2-e99e5cfff217" />
+          <GIResult LineNbr="170" SortOrder="169" IsActive="1" Field="releasedToVerify" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a849d707-5b70-4fec-b361-0ceb7f8c7984" />
+          <GIResult LineNbr="169" SortOrder="168" IsActive="1" Field="released" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="45738a91-ee9d-4445-8f45-cd4bcb32a0f6" />
+          <GIResult LineNbr="168" SortOrder="167" IsActive="1" Field="rejected" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="acc5bcc6-a79b-4de2-b406-794a287f1a33" />
+          <GIResult LineNbr="167" SortOrder="166" IsActive="1" Field="refTranExtNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="24ba7215-d16a-451c-9471-d8b7abc09a63" />
+          <GIResult LineNbr="166" SortOrder="165" IsActive="1" Field="refNoteID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="6c6d94ca-b80b-483c-b70f-38108650e534" />
+          <GIResult LineNbr="165" SortOrder="164" IsActive="1" Field="refNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="602285b8-b20d-4679-b998-5612760cd7a3" />
+          <GIResult LineNbr="164" SortOrder="163" IsActive="1" Field="projectID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e921991b-29d9-4d7f-a129-21bc499cb27d" />
+          <GIResult LineNbr="163" SortOrder="162" IsActive="1" Field="projectID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ac879064-6641-4e8c-b37c-c18a168473b4" />
+          <GIResult LineNbr="162" SortOrder="161" IsActive="1" Field="processingCenterID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ecb15f5a-5036-46c1-8178-3e2c2611588a" />
+          <GIResult LineNbr="161" SortOrder="160" IsActive="1" Field="processingCenterID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="6d7ac936-facc-4672-8afa-2120968190e8" />
+          <GIResult LineNbr="160" SortOrder="159" IsActive="1" Field="printDocType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="fe2d0b40-a80b-4c44-a82c-f8e29e19eff7" />
+          <GIResult LineNbr="159" SortOrder="158" IsActive="1" Field="prepaymentSubID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="22c9dfe6-6b69-4a1d-9a4c-99cc2ea5afb3" />
+          <GIResult LineNbr="158" SortOrder="157" IsActive="1" Field="prepaymentSubID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="00c7425b-5bf3-4175-8183-ebd2bef24360" />
+          <GIResult LineNbr="157" SortOrder="156" IsActive="1" Field="prepaymentAccountID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="85bc94d1-2b61-4712-bef7-233bbd8e44d5" />
+          <GIResult LineNbr="156" SortOrder="155" IsActive="1" Field="prepaymentAccountID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="28a4e652-88f8-4bc2-99dd-27bbfc8e6618" />
+          <GIResult LineNbr="155" SortOrder="154" IsActive="1" Field="postponeVoidedFlag" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="865a699b-d602-4dfb-ab34-63b908ff3891" />
+          <GIResult LineNbr="154" SortOrder="153" IsActive="1" Field="postponeReleasedFlag" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7fe60f94-63ac-412c-9ab7-51cb610400bb" />
+          <GIResult LineNbr="153" SortOrder="152" IsActive="1" Field="postponePendingPaymentFlag" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="050aa8e0-faad-4fa7-adfd-75ffb728d934" />
+          <GIResult LineNbr="152" SortOrder="151" IsActive="1" Field="pMInstanceID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="011a0969-5583-41f9-a43d-4fd05051b619" />
+          <GIResult LineNbr="151" SortOrder="150" IsActive="1" Field="pMInstanceID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b13839d1-a175-4d84-9eeb-af4fb5809698" />
+          <GIResult LineNbr="150" SortOrder="149" IsActive="1" Field="pendingProcessing" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f0cb68f8-42e7-4667-b027-cefd632e76cb" />
+          <GIResult LineNbr="149" SortOrder="148" IsActive="1" Field="pendingPPD" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="41034a9b-1e5f-4612-b1c7-8627ba1db956" />
+          <GIResult LineNbr="148" SortOrder="147" IsActive="1" Field="pendingPayment" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0955dfaa-4f29-46be-b599-045c49d1de3d" />
+          <GIResult LineNbr="147" SortOrder="146" IsActive="1" Field="paymentsByLinesAllowed" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="fc896c51-36ce-4910-842b-b7276e562826" />
+          <GIResult LineNbr="146" SortOrder="145" IsActive="1" Field="paymentMethodID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="47998b60-2e68-4f00-9819-eb46b81114a9" />
+          <GIResult LineNbr="145" SortOrder="144" IsActive="1" Field="paymentMethodID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="86ba13a9-b868-4402-85fc-ca8ed69867f3" />
+          <GIResult LineNbr="144" SortOrder="143" IsActive="1" Field="origTaxDiscAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="3641d122-2303-455e-acfd-626c35ccb5d3" />
+          <GIResult LineNbr="143" SortOrder="142" IsActive="1" Field="origReleased" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ff6d6ad0-fdb3-4492-aee5-1238ddc28882" />
+          <GIResult LineNbr="142" SortOrder="141" IsActive="1" Field="origRefNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5ff6661f-b426-412f-b337-c3e43803871e" />
+          <GIResult LineNbr="141" SortOrder="140" IsActive="1" Field="origModule" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="feb22c67-0473-4e2b-90c8-ac996f936ac6" />
+          <GIResult LineNbr="140" SortOrder="139" IsActive="1" Field="origDocType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="84da42c0-aeb8-44c5-9e99-fd854239e577" />
+          <GIResult LineNbr="139" SortOrder="138" IsActive="1" Field="origDocDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1b8c3c58-f22c-458c-b422-2ce96883c78f" />
+          <GIResult LineNbr="138" SortOrder="137" IsActive="1" Field="origDocAmtWithRetainageTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="180eae4f-b85b-47f6-a87d-22282c845949" />
+          <GIResult LineNbr="137" SortOrder="136" IsActive="1" Field="origDocAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b3e25170-b2bd-41e4-8120-415c58e24604" />
+          <GIResult LineNbr="136" SortOrder="135" IsActive="1" Field="origDiscAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="3554b10c-2d71-453b-9e2e-942d13490296" />
+          <GIResult LineNbr="135" SortOrder="134" IsActive="1" Field="openDoc" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="60376068-d7ec-48db-a832-e3b4c371d9a6" />
+          <GIResult LineNbr="134" SortOrder="133" IsActive="1" Field="noteID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="efa652a5-53d4-4e2c-8b2d-2e6390ffbfc3" />
+          <GIResult LineNbr="133" SortOrder="132" IsActive="1" Field="nonTaxable" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e188681f-40b1-4a79-bd9a-c62b3fb56e60" />
+          <GIResult LineNbr="132" SortOrder="131" IsActive="1" Field="newCard" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="bd7cd2b6-d4a9-483b-b1d8-62678b4b772c" />
+          <GIResult LineNbr="131" SortOrder="130" IsActive="1" Field="newAccount" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="46e4665e-36fd-4e1a-a262-7016f6448b5d" />
+          <GIResult LineNbr="130" SortOrder="129" IsActive="1" Field="needTaskValidation" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="55dd5b21-47d9-4d8d-a5a2-f752ac505663" />
+          <GIResult LineNbr="129" SortOrder="128" IsActive="1" Field="lineRetainageTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1e27205e-8a66-4f80-aa8e-82ec45b5d84e" />
+          <GIResult LineNbr="128" SortOrder="127" IsActive="1" Field="lineCntr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ff27f5d9-a238-47ee-8138-7edf3a1bd597" />
+          <GIResult LineNbr="127" SortOrder="126" IsActive="1" Field="lastModifiedDateTime" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b2f8cfec-a1df-463e-b5c5-bc52b6e3bb9a" />
+          <GIResult LineNbr="126" SortOrder="125" IsActive="1" Field="lastModifiedByScreenID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="3faf7dcd-959c-4f51-9982-d49b682576a3" />
+          <GIResult LineNbr="125" SortOrder="124" IsActive="1" Field="lastModifiedByID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8124e7f2-598c-425c-9209-a15fe6b5e9c2" />
+          <GIResult LineNbr="124" SortOrder="123" IsActive="1" Field="lastModifiedByID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="842c659d-9610-4410-a59e-8e622720124d" />
+          <GIResult LineNbr="123" SortOrder="122" IsActive="1" Field="isUnderCorrection" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="20fd9860-081a-4bfc-a9a1-4feae089fc67" />
+          <GIResult LineNbr="122" SortOrder="121" IsActive="1" Field="isTaxValid" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4b675e68-aa03-4456-a1be-413a6e22c871" />
+          <GIResult LineNbr="121" SortOrder="120" IsActive="1" Field="isTaxSaved" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="aebb0721-4bf3-4f43-9334-7191617c784e" />
+          <GIResult LineNbr="120" SortOrder="119" IsActive="1" Field="isTaxPosted" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f47c8014-4588-4f28-87d9-ce29ca742731" />
+          <GIResult LineNbr="119" SortOrder="118" IsActive="1" Field="isRetainageReversing" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="54226036-2451-4d4c-9341-c4db2112d510" />
+          <GIResult LineNbr="118" SortOrder="117" IsActive="1" Field="isRetainageDocument" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9f8cb870-22bb-4322-a5b3-686cca06d030" />
+          <GIResult LineNbr="117" SortOrder="116" IsActive="1" Field="isMigratedRecord" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f257f734-b2bb-47a7-8ee9-abf4a03d648f" />
+          <GIResult LineNbr="116" SortOrder="115" IsActive="1" Field="isCorrection" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="292fe58f-56f6-463c-afb8-3d8762493278" />
+          <GIResult LineNbr="115" SortOrder="114" IsActive="1" Field="isCCUserAttention" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0aab8158-e95c-44b1-b4b4-85fae1bd8d70" />
+          <GIResult LineNbr="114" SortOrder="113" IsActive="1" Field="isCCRefunded" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7bee9e4b-af60-4b62-981d-51251e11582d" />
+          <GIResult LineNbr="113" SortOrder="112" IsActive="1" Field="isCCPayment" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8a2e4135-5fc4-46c5-81dc-632ae8335429" />
+          <GIResult LineNbr="112" SortOrder="111" IsActive="1" Field="isCCCaptureFailed" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="00c87114-72a1-4fc6-8b81-8a583b2a30d5" />
+          <GIResult LineNbr="111" SortOrder="110" IsActive="1" Field="isCCCaptured" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b750a63a-d3ad-4e1a-8b1b-44047396b3f2" />
+          <GIResult LineNbr="110" SortOrder="109" IsActive="1" Field="isCCAuthorized" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="033148c5-4ab7-42f7-81f5-3c7537107a6c" />
+          <GIResult LineNbr="109" SortOrder="108" IsActive="1" Field="isCancellation" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="56625a33-274f-4f4e-a5df-b67735213cba" />
+          <GIResult LineNbr="108" SortOrder="107" IsActive="1" Field="initDocBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d6d2f12c-be81-450b-817d-545437463cdb" />
+          <GIResult LineNbr="107" SortOrder="106" IsActive="1" Field="impRefNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="09c69a65-48ca-4fce-8e5a-80cf22b3cfdc" />
+          <GIResult LineNbr="106" SortOrder="105" IsActive="1" Field="hold" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c3ff7437-8b05-4fed-8a04-5e4e1b24eb1a" />
+          <GIResult LineNbr="105" SortOrder="104" IsActive="1" Field="hasPPDTaxes" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="bef570b4-99cf-4cc4-8deb-dafe4b6a2eb3" />
+          <GIResult LineNbr="104" SortOrder="103" IsActive="1" Field="fromSchedule" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="29596bce-a24c-4982-b31b-4d2f7feaf079" />
+          <GIResult LineNbr="103" SortOrder="102" IsActive="1" Field="finPeriodID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f22ae8ea-4b39-4774-9fc3-7bb9a2f16326" />
+          <GIResult LineNbr="102" SortOrder="101" IsActive="1" Field="extRefNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="521b5e2b-37c3-4125-82a1-492ea90f00a6" />
+          <GIResult LineNbr="101" SortOrder="100" IsActive="1" Field="externalRef" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ac466d8f-a263-43dd-9c2f-1b992d2d884f" />
+          <GIResult LineNbr="100" SortOrder="99" IsActive="1" Field="dueDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ac74e92a-4459-4483-9bfd-e45ea5175904" />
+          <GIResult LineNbr="99" SortOrder="98" IsActive="1" Field="drSchedCntr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="86576e9d-2b1b-456c-b85e-21e3358ae2b8" />
+          <GIResult LineNbr="98" SortOrder="97" IsActive="1" Field="drCr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ca621a73-e9ed-4c02-9242-f6098060f766" />
+          <GIResult LineNbr="97" SortOrder="96" IsActive="1" Field="dontApprove" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0ab18861-ca81-4e6a-842a-ac9aa9a7ac1b" />
+          <GIResult LineNbr="96" SortOrder="95" IsActive="1" Field="documentKey" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c0510ef5-706e-4972-8f77-36e20f580523" />
+          <GIResult LineNbr="95" SortOrder="94" IsActive="1" Field="docType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="572b0918-e270-423c-b1ab-0d559460bd79" />
+          <GIResult LineNbr="94" SortOrder="93" IsActive="1" Field="docDisc" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="62055ce4-538f-4119-999d-a33164210cb5" />
+          <GIResult LineNbr="93" SortOrder="92" IsActive="1" Field="docDesc" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0f70adaf-13d7-4145-8255-ce50426058d8" />
+          <GIResult LineNbr="92" SortOrder="91" IsActive="1" Field="docDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="abf1ee17-8938-49ec-99bc-103c94284df6" />
+          <GIResult LineNbr="91" SortOrder="90" IsActive="1" Field="docClass" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="231cb4ad-a7e5-4496-970a-bf8afea7e346" />
+          <GIResult LineNbr="90" SortOrder="89" IsActive="1" Field="docBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a53ae78a-6ed5-4d25-8bb1-0fc2d607e785" />
+          <GIResult LineNbr="89" SortOrder="88" IsActive="1" Field="displayCuryInitDocBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a7ce349f-c826-4108-be86-4832a9d14b49" />
+          <GIResult LineNbr="88" SortOrder="87" IsActive="1" Field="discTaken" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4c1bf906-d6c6-4524-b818-db88baf51ebd" />
+          <GIResult LineNbr="87" SortOrder="86" IsActive="1" Field="discountedTaxableTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ca60af00-8dd1-491a-80dc-2722144323ce" />
+          <GIResult LineNbr="86" SortOrder="85" IsActive="1" Field="discountedPrice" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="044ceb5c-5dd1-48f2-82cb-3dbaacc899bd" />
+          <GIResult LineNbr="85" SortOrder="84" IsActive="1" Field="discountedDocTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="930b043c-8ece-42f2-808a-dcaeae0c4507" />
+          <GIResult LineNbr="84" SortOrder="83" IsActive="1" Field="discBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="17910fd3-ed03-46a9-b405-3f181bd9cb01" />
+          <GIResult LineNbr="83" SortOrder="82" IsActive="1" Field="disableAutomaticTaxCalculation" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0aa4e8c8-ee54-4915-b0b4-659e43b08e7b" />
+          <GIResult LineNbr="82" SortOrder="81" IsActive="1" Field="depositType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="94c06542-bf7e-41fd-8649-5d2126e7ca60" />
+          <GIResult LineNbr="81" SortOrder="80" IsActive="1" Field="depositNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="6c28ee35-9107-429e-8d54-0c1712e862a2" />
+          <GIResult LineNbr="80" SortOrder="79" IsActive="1" Field="deposited" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1178c8b9-bb74-477c-bcf1-e28fc897c201" />
+          <GIResult LineNbr="79" SortOrder="78" IsActive="1" Field="depositDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d040b598-2d48-4bf6-9386-42192e458f46" />
+          <GIResult LineNbr="78" SortOrder="77" IsActive="1" Field="depositAsBatch" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="099d299f-ce2c-4d7c-847c-b60c4664f7d5" />
+          <GIResult LineNbr="77" SortOrder="76" IsActive="1" Field="depositAfter" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d7b48fb8-7a1c-41b1-a90b-05cb77feb393" />
+          <GIResult LineNbr="76" SortOrder="75" IsActive="1" Field="defRetainagePct" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="43f6c967-a87b-49e0-a9b6-8f528adfde27" />
+          <GIResult LineNbr="75" SortOrder="74" IsActive="1" Field="customerLocationID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0c8900d9-0aae-4cea-84fd-4522adde3910" />
+          <GIResult LineNbr="74" SortOrder="73" IsActive="1" Field="customerLocationID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="273d8bad-f236-4245-999d-9b7b884b3086" />
+          <GIResult LineNbr="73" SortOrder="72" IsActive="1" Field="customerID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="211ff128-9a9b-4613-a0e8-908bb9cf4ae9" />
+          <GIResult LineNbr="72" SortOrder="71" IsActive="1" Field="customerID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c4b84fd2-f6b0-425e-9c89-32d35da52b4f" />
+          <GIResult LineNbr="71" SortOrder="70" IsActive="1" Field="curyWOAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="37cf7902-4528-4c94-90d3-6ff5afacc336" />
+          <GIResult LineNbr="70" SortOrder="69" IsActive="1" Field="curyUnappliedBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9397c955-4709-45e4-bef5-6be66243d4af" />
+          <GIResult LineNbr="69" SortOrder="68" IsActive="1" Field="curySOApplAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="344f6c92-3065-4e38-82af-40eb34a553be" />
+          <GIResult LineNbr="68" SortOrder="67" IsActive="1" Field="curyRoundDiff" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a72b7071-85af-41a3-8bbe-0dd331e0d1f0" />
+          <GIResult LineNbr="67" SortOrder="66" IsActive="1" Field="curyRetainedTaxTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4e34383a-5ae0-4e39-8a05-82a74d21f02a" />
+          <GIResult LineNbr="66" SortOrder="65" IsActive="1" Field="curyRetainedDiscTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c1d11f9a-2a8b-48b6-abc7-7c18c379d873" />
+          <GIResult LineNbr="65" SortOrder="64" IsActive="1" Field="curyRetainageUnreleasedAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="6288a07e-f8bf-41e5-b6ce-28feab8870e8" />
+          <GIResult LineNbr="64" SortOrder="63" IsActive="1" Field="curyRetainageUnpaidTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0c90f082-8cd4-41a6-881a-0785779c70c5" />
+          <GIResult LineNbr="63" SortOrder="62" IsActive="1" Field="curyRetainageTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="433b48dc-93cd-4886-bd86-7b7fa25635ac" />
+          <GIResult LineNbr="62" SortOrder="61" IsActive="1" Field="curyRetainageReleased" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="fe4e87dd-832c-4f9c-b341-5eb093e745ce" />
+          <GIResult LineNbr="61" SortOrder="60" IsActive="1" Field="curyRetainagePaidTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d0f7284d-61f4-4f30-b8a4-800dba69650c" />
+          <GIResult LineNbr="60" SortOrder="59" IsActive="1" Field="curyOrigTaxDiscAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0b9cb9c6-9675-4c5a-b5dc-805fa5c018ae" />
+          <GIResult LineNbr="59" SortOrder="58" IsActive="1" Field="curyOrigDocAmtWithRetainageTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e637fa19-737a-4493-b33f-28d44ff6dbc0" />
+          <GIResult LineNbr="58" SortOrder="57" IsActive="1" Field="curyOrigDocAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="97673673-54a1-4806-b909-e075b29aed85" />
+          <GIResult LineNbr="57" SortOrder="56" IsActive="1" Field="curyOrigDiscAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="3a5f2afa-1ed1-4aee-aeae-5e5e3b0fc020" />
+          <GIResult LineNbr="56" SortOrder="55" IsActive="1" Field="curyLineRetainageTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ba53f71c-9683-4756-b48f-c15ee156fa80" />
+          <GIResult LineNbr="55" SortOrder="54" IsActive="1" Field="curyInitDocBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="643bdd3d-db52-4108-9ab9-d00ea4714093" />
+          <GIResult LineNbr="54" SortOrder="53" IsActive="1" Field="curyInfoID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="37f5170d-30be-4d4b-846a-45917cebafda" />
+          <GIResult LineNbr="53" SortOrder="52" IsActive="1" Field="curyID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e7970019-48c5-43b5-861a-bde7b49608b4" />
+          <GIResult LineNbr="52" SortOrder="51" IsActive="1" Field="curyDocUnpaidBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b6e878d6-ed84-48a7-87d3-2453421bd032" />
+          <GIResult LineNbr="51" SortOrder="50" IsActive="1" Field="curyDocDisc" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5e7b1a11-34c3-4f8a-8b7f-e42aff24abd9" />
+          <GIResult LineNbr="50" SortOrder="49" IsActive="1" Field="curyDocBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="90a35ffa-3f6b-4da7-973f-0756990bff08" />
+          <GIResult LineNbr="49" SortOrder="48" IsActive="1" Field="curyDiscTaken" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="672cedbd-5761-4de7-896c-4c611ca49cce" />
+          <GIResult LineNbr="48" SortOrder="47" IsActive="1" Field="curyDiscountedTaxableTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7ff03c2e-a07c-43be-ae0f-89f8d73993d7" />
+          <GIResult LineNbr="47" SortOrder="46" IsActive="1" Field="curyDiscountedPrice" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e29026ee-28d6-476e-bc41-cbb3e359e520" />
+          <GIResult LineNbr="46" SortOrder="45" IsActive="1" Field="curyDiscountedDocTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cd84c8c4-95ca-4e7a-b8bf-f38f338cc181" />
+          <GIResult LineNbr="45" SortOrder="44" IsActive="1" Field="curyDiscBal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="11898836-ca55-4dfe-8439-ed4d802bfb93" />
+          <GIResult LineNbr="44" SortOrder="43" IsActive="1" Field="curyConsolidateChargeTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f9403892-478a-47a8-807c-b95b585bd538" />
+          <GIResult LineNbr="43" SortOrder="42" IsActive="1" Field="curyChargeAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8531329f-0a49-4bf4-b218-2e650e286230" />
+          <GIResult LineNbr="42" SortOrder="41" IsActive="1" Field="curyApplAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7b3cbed7-74b8-4e7b-8b97-0b8a3a03a5c6" />
+          <GIResult LineNbr="41" SortOrder="40" IsActive="1" Field="createdDateTime" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a55d22e3-5452-466f-8b0d-0504411b1a70" />
+          <GIResult LineNbr="40" SortOrder="39" IsActive="1" Field="createdByScreenID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c6da8dc1-33aa-4e7d-9d02-041c460da43b" />
+          <GIResult LineNbr="39" SortOrder="38" IsActive="1" Field="createdByID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9640157b-f594-4200-b6f7-ce98c7ec828c" />
+          <GIResult LineNbr="38" SortOrder="37" IsActive="1" Field="createdByID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a185d05f-de9c-449f-b81e-a74699dd3d52" />
+          <GIResult LineNbr="37" SortOrder="36" IsActive="1" Field="consolidateChargeTotal" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="727731e3-cb43-4c6a-bc9f-3d11c8ecbf5d" />
+          <GIResult LineNbr="36" SortOrder="35" IsActive="1" Field="closedTranPeriodID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b8920f7e-1d8a-46d1-bff4-9489c4b8ecab" />
+          <GIResult LineNbr="35" SortOrder="34" IsActive="1" Field="closedFinPeriodID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="962b9286-a0f3-4e02-a834-387e7f802173" />
+          <GIResult LineNbr="34" SortOrder="33" IsActive="1" Field="closedDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="05dd4ffe-8054-4b46-bfe3-a34de480d03a" />
+          <GIResult LineNbr="33" SortOrder="32" IsActive="1" Field="cleared" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4e85016a-fb42-4cbe-a661-293c5b2884ea" />
+          <GIResult LineNbr="32" SortOrder="31" IsActive="1" Field="clearDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2f6b8674-4334-4562-91d9-4e7f43a13201" />
+          <GIResult LineNbr="31" SortOrder="30" IsActive="1" Field="chargeCntr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d09e80f1-9e34-4c4a-a028-d17c4c3cc2fb" />
+          <GIResult LineNbr="30" SortOrder="29" IsActive="1" Field="chargeAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9e0628b7-814c-4c94-8ddb-6dd583b55050" />
+          <GIResult LineNbr="29" SortOrder="28" IsActive="1" Field="cCTransactionRefund" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="839153c9-062a-4326-ba9b-229cf418d946" />
+          <GIResult LineNbr="28" SortOrder="27" IsActive="1" Field="cCReauthTriesLeft" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="46b623e7-0482-48ac-b699-8b196b965047" />
+          <GIResult LineNbr="27" SortOrder="26" IsActive="1" Field="cCReauthDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1c5a3bdb-5983-4832-a3be-e42a14c54f18" />
+          <GIResult LineNbr="26" SortOrder="25" IsActive="1" Field="cCPaymentStateDescr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ac920f8f-cf6d-4121-aacc-84f52d45aaee" />
+          <GIResult LineNbr="25" SortOrder="24" IsActive="1" Field="cCActualExternalTransactionID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="693e243c-34e0-4a5a-af54-5e6a2bf44ca4" />
+          <GIResult LineNbr="24" SortOrder="23" IsActive="1" Field="cATranID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="875ab1ff-4700-4bdf-a0bd-e0d2f0f07ce6" />
+          <GIResult LineNbr="23" SortOrder="22" IsActive="1" Field="cashAccountID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="16fd4b3a-008b-4bca-a583-0902bfc38dad" />
+          <GIResult LineNbr="22" SortOrder="21" IsActive="1" Field="cashAccountID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="132ae569-8f51-4a63-a42c-cabda0e7b754" />
+          <GIResult LineNbr="21" SortOrder="20" IsActive="1" Field="canHaveBalance" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="61e8d6c7-2f14-43c7-9e59-a59a5bd0ccc8" />
+          <GIResult LineNbr="20" SortOrder="19" IsActive="1" Field="canceled" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ddf24433-e6e3-4b4b-a5bc-197aa3349790" />
+          <GIResult LineNbr="19" SortOrder="18" IsActive="1" Field="branchID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="81554d27-c8bc-4dc9-889d-40092e866afa" />
+          <GIResult LineNbr="18" SortOrder="17" IsActive="1" Field="branchID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="034f1689-587f-464f-97f7-853d73fe7d49" />
+          <GIResult LineNbr="17" SortOrder="16" IsActive="1" Field="batchSeq" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="66dc93e5-dc63-45b9-8b0e-72f50f78b117" />
+          <GIResult LineNbr="16" SortOrder="15" IsActive="1" Field="batchNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2de35754-f493-496b-af40-690ad5a8e442" />
+          <GIResult LineNbr="15" SortOrder="14" IsActive="1" Field="aRSubID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8416b569-dd69-46fd-ba97-ed1f7d40fe3c" />
+          <GIResult LineNbr="14" SortOrder="13" IsActive="1" Field="aRSubID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ff3e9404-c4eb-4abf-8176-396f86290276" />
+          <GIResult LineNbr="13" SortOrder="12" IsActive="1" Field="aRAccountID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="53e992a8-6547-40f1-bd63-8bc280fa6d88" />
+          <GIResult LineNbr="12" SortOrder="11" IsActive="1" Field="aRAccountID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7eef6937-1206-4c3a-b32f-f0943c6b4e0e" />
+          <GIResult LineNbr="11" SortOrder="10" IsActive="1" Field="approverWorkgroupID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9c9e6339-1983-4430-87b2-fd0e1d05b859" />
+          <GIResult LineNbr="10" SortOrder="9" IsActive="1" Field="approverWorkgroupID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c8745839-dbc1-48c4-ae1a-1f5540d782e4" />
+          <GIResult LineNbr="9" SortOrder="8" IsActive="1" Field="approverID_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f80109fb-0fb4-45a0-990f-700066beffc0" />
+          <GIResult LineNbr="8" SortOrder="7" IsActive="1" Field="approverID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="efd20e16-9da2-4c85-8bc4-050fd1d6f77d" />
+          <GIResult LineNbr="7" SortOrder="6" IsActive="1" Field="approved" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c8c24ccf-0868-448e-adf8-ef36c60074bc" />
+          <GIResult LineNbr="6" SortOrder="5" IsActive="1" Field="applAmt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c132ef56-1510-4f67-bc15-a047b15efd5b" />
+          <GIResult LineNbr="5" SortOrder="4" IsActive="1" Field="adjTranPeriodID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="87ebd69d-15fe-4557-ac10-329800299c04" />
+          <GIResult LineNbr="4" SortOrder="3" IsActive="1" Field="adjFinPeriodID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="ae99b500-b011-4df4-86f4-a48e13c9a693" />
+          <GIResult LineNbr="3" SortOrder="2" IsActive="1" Field="adjDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4256aa47-5ffd-42f2-856a-7b6a7707b575" />
+          <GIResult LineNbr="2" SortOrder="1" IsActive="1" Field="adjCntr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4a6562ad-e655-477f-a3b9-3c7cbf6fac63" />
+        </GITable>
+        <SiteMap linkname="toDesignById">
+          <row Title="lunar - ar payment tests" Url="~/GenericInquiry/GenericInquiry.aspx?id=0513901e-b336-4f40-befe-a6ff20ff65b6" ScreenID="GI700049" NodeID="273abee3-b972-4e37-a092-16e3cb8a4b7e" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <MUIScreen IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="794312" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+    </GIDesign>
+    <MUIWorkspace>
+      <row IsPortal="1" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="5" Title="Data Views" Icon="poll" IsSystem="1">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+      <row IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="21.7373" Title="Data Views" Icon="poll" IsSystem="1">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+    </MUIWorkspace>
+    <MUISubcategory>
+      <row IsPortal="1" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+    </MUISubcategory>
+  </data>
+</data-set>

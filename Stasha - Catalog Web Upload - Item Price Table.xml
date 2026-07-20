@@ -1,0 +1,384 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="e802d5aa-9aae-4c79-a7f3-126382caaf51" Name="Stasha - Catalog Web Upload - Item Price Table" FilterColCount="3" PageSize="0" ExportTop="0" PrimaryScreenIDNew="IN202500" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="1" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="InventoryItem.inventoryCD" />
+        <GINavigationScreen Link="IN202500" LineNbr="1" SortOrder="1" WindowMode="S" IsActive="1" NoteID="b2dd410d-c17b-f111-bb12-0affe7cff0d1">
+          <GINavigationParameter LineNbr="1" FieldName="InventoryCD" ParameterName="InventoryItem.InventoryCD" IsExpression="0" />
+        </GINavigationScreen>
+        <GITable Alias="WebNote" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="8" SortOrder="7" IsActive="1" Field="value" Caption="Web Note (ALL)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b0d927f6-7414-423a-9439-78609988db6d" />
+        </GITable>
+        <GITable Alias="UnitNbr" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="9" SortOrder="8" IsActive="1" Field="value" Caption="Unit Number (ALL)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="7938cd8a-4b5b-433d-8eeb-aac4fe28d6b8" />
+        </GITable>
+        <GITable Alias="UnitName" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="24" SortOrder="21" IsActive="1" Field="value" Caption="Unit Name (ALL)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2d5cf989-e9f0-45f3-ad9e-646c488cf6e5" />
+        </GITable>
+        <GITable Alias="SeedSzCode" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="value" Caption="Seed Size Code (SEEDS)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="6d4de501-c7a7-42ec-903d-1b9f77411478" />
+        </GITable>
+        <GITable Alias="SalesChannel" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="21" SortOrder="18" IsActive="1" Field="value" Caption="Sales Channel" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="65a11c90-d565-4ef0-b47e-15171a6ee7b4" />
+        </GITable>
+        <GITable Alias="SalePrices" Name="2d376033-d575-4992-ab9a-c5df80cabe4a" Type="1">
+          <GIResult LineNbr="16" SortOrder="13" IsActive="1" Field="=iif([SalePrices.ARSalesPrice_priceType]='B',[SalePrices.ARSalesPrice_salesPrice],0)" SchemaField="ARPayment.CuryOrigDocAmt" Caption="Base Price" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="61328776-2234-4a47-812d-16eccdb5b96c" />
+          <GIResult LineNbr="15" SortOrder="12" IsActive="1" Field="=IIF([SalePrices.ARSalesPrice_custPriceClassID]='RETAILBULK',[SalePrices.ARSalesPrice_salesPrice],0)" SchemaField="ARPayment.CuryOrigDocAmt" Caption="Bulk Price" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8e3630af-9b7e-4bad-bc1f-4c779e761645" />
+          <GIResult LineNbr="14" SortOrder="11" IsActive="1" Field="=IIF([SalePrices.ARSalesPrice_custPriceClassID]='STAFF',[SalePrices.ARSalesPrice_salesPrice],0)" SchemaField="ARPayment.CuryOrigDocAmt" Caption="Staff Price" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="dc0dbff9-5e17-4de3-88b2-f84b7b1343f6" />
+        </GITable>
+        <GITable Alias="PreviousCatalogID" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="value" Caption="Previous Catalog ID (ALL)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d3f04416-b89d-4f9f-bac6-6928405ce903" />
+        </GITable>
+        <GITable Alias="Mass" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="17" SortOrder="14" IsActive="1" Field="value" SchemaField="SalePrices.ARSalesPrice_salesPrice" Caption="Mass (SEEDS)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="310bf360-685b-4906-b00e-051ef3ecc6e4" />
+        </GITable>
+        <GITable Alias="Light" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="7" SortOrder="6" IsActive="1" Field="value" Caption="Light (TREES)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9b317288-e4d0-4b2c-ad32-220e9e0852cc" />
+        </GITable>
+        <GITable Alias="ItemTaxCodeDetails" Name="PX.Objects.CS.CSAttributeDetail" Type="0">
+          <GIResult LineNbr="26" SortOrder="23" IsActive="1" Field="description" Caption="Item Tax Code Description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="13adf65c-5eb3-4134-b3df-8dbc6a21fd81" />
+        </GITable>
+        <GITable Alias="ItemTaxCode" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIRelation LineNbr="19" ChildTable="ItemTaxCodeDetails" IsActive="1" JoinType="L">
+            <GIOn LineNbr="37" ParentField="value" Condition="E" ChildField="valueID" Operation="A" />
+            <GIOn LineNbr="36" ParentField="attributeID" Condition="E" ChildField="attributeID" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="25" SortOrder="22" IsActive="1" Field="value" Caption="Item Tax Code" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="958f845a-2cbb-4556-9126-8531519670f2" />
+        </GITable>
+        <GITable Alias="InventoryItem" Name="PX.Objects.IN.InventoryItem" Type="0">
+          <GIRelation LineNbr="20" ChildTable="INSite" IsActive="1" JoinType="I">
+            <GIOn LineNbr="38" ParentField="dfltSiteID" Condition="E" ChildField="siteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="18" ChildTable="ItemTaxCode" IsActive="1" JoinType="L">
+            <GIOn LineNbr="35" ParentField="='ITEMTAXCDE'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="34" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="17" ChildTable="UnitName" IsActive="1" JoinType="L">
+            <GIOn LineNbr="33" ParentField="='UNITNAME'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="32" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="16" ChildTable="CatalogBatch" IsActive="1" JoinType="L">
+            <GIOn LineNbr="31" ParentField="='CATBATCH'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="30" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="15" ChildTable="SalesChannel" IsActive="1" JoinType="L">
+            <GIOn LineNbr="29" ParentField="='SALESCHANL'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="28" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="14" ChildTable="CatalogName" IsActive="1" JoinType="L">
+            <GIOn LineNbr="27" ParentField="='CATNAME'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="26" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="13" ChildTable="Mass" IsActive="1" JoinType="L">
+            <GIOn LineNbr="25" ParentField="='MASS'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="24" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="12" ChildTable="SalePrices" IsActive="1" JoinType="L">
+            <GIOn LineNbr="23" ParentField="inventoryID" Condition="E" ChildField="ARSalesPrice_inventoryID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="10" ChildTable="Certifier" IsActive="1" JoinType="L">
+            <GIOn LineNbr="20" ParentField="='Certifier'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="19" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="8" ChildTable="EqvWeight" IsActive="1" JoinType="L">
+            <GIOn LineNbr="16" ParentField="='EqvWeight'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="15" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="7" ChildTable="UnitNbr" IsActive="1" JoinType="L">
+            <GIOn LineNbr="14" ParentField="='UNITNBR'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="13" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="6" ChildTable="WebNote" IsActive="1" JoinType="L">
+            <GIOn LineNbr="12" ParentField="='WEBNOTE'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="11" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="5" ChildTable="Light" IsActive="1" JoinType="L">
+            <GIOn LineNbr="10" ParentField="='LIGHT'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="9" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="3" ChildTable="SeedSzCode" IsActive="1" JoinType="L">
+            <GIOn LineNbr="6" ParentField="='SeedSzCode'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="5" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="2" ChildTable="PreviousCatalogID" IsActive="1" JoinType="L">
+            <GIOn LineNbr="4" ParentField="='PrevCatID'" Condition="E" ChildField="attributeID" Operation="A" />
+            <GIOn LineNbr="3" ParentField="noteID" Condition="E" ChildField="refNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="1" ChildTable="INItemXRef" IsActive="1" JoinType="L">
+            <GIOn LineNbr="2" ParentField="INItemXRef.Descr" Condition="E" ChildField="='Catalog ID'" Operation="A" />
+            <GIOn LineNbr="1" ParentField="inventoryID" Condition="E" ChildField="inventoryID" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="28" SortOrder="25" IsActive="1" Field="ITEMTAXCDE_Attributes" Caption="Item Tax Category" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8b031516-cf3d-478c-bd4a-a12cd20a4308" />
+          <GIResult LineNbr="27" SortOrder="24" IsActive="1" Field="PARENTCODE_Attributes" Caption="Parent Code" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d2e4c1b9-159d-4cc0-98e5-8e9f484e191c" />
+          <GIResult LineNbr="23" SortOrder="20" IsActive="1" Field="itemStatus" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="50589a6f-7ed0-416e-8eef-a963d0e64175" />
+          <GIResult LineNbr="20" SortOrder="17" IsActive="1" Field="itemClassID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="e5bac853-350c-4113-87b6-1d0ade3c24b6" />
+          <GIResult LineNbr="19" SortOrder="16" IsActive="1" Field="dfltSiteID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9e24e558-1d08-49c4-8de4-f372f486808b" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="inventoryCD_description" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b29f1397-9700-41cb-ad96-f7ac46cc364d" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="inventoryCD" IsVisible="1" DefaultNav="0" NavigationNbr="1" QuickFilter="0" FastFilter="0" RowID="b81ba1d6-b503-4759-b9fc-ae1788bad1e4" />
+        </GITable>
+        <GITable Alias="INSite" Name="PX.Objects.IN.INSite" Type="0">
+          <GIResult LineNbr="29" SortOrder="26" IsActive="1" Field="branchID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8a32b36e-6871-47e0-896c-a648f3c61b67" />
+        </GITable>
+        <GITable Alias="INItemXRef" Name="PX.Objects.IN.INItemXRef" Type="0">
+          <GIResult LineNbr="30" SortOrder="27" IsActive="1" Field="=right([INItemXRef.AlternateID],1)" Caption="Catalog Size Code" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="43b2bcea-a755-4c22-a8f1-5ef90d9edf35" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="alternateID" Caption="Catalog ID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="afe06dda-5012-4252-a3e9-7aeb76bf048f" />
+        </GITable>
+        <GITable Alias="EqvWeight" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="10" SortOrder="9" IsActive="1" Field="value" Caption="Equivalent Weight (POE and OGS)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d5cc76e3-696a-4a38-8093-0e6d74070430" />
+        </GITable>
+        <GITable Alias="Certifier" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="12" SortOrder="10" IsActive="1" Field="value" Caption="Certifier (ALL)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b67803b2-dd40-4b29-b06d-5bec5bc42aef" />
+        </GITable>
+        <GITable Alias="CatalogName" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="18" SortOrder="15" IsActive="1" Field="value" Caption="Catalog Name (ALL)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a67f97f1-1bc2-4847-a587-b10431bddc9a" />
+        </GITable>
+        <GITable Alias="CatalogBatch" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIResult LineNbr="22" SortOrder="19" IsActive="1" Field="value" Caption="Catalog Batch" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="04d631bb-b092-4dc8-ba1b-81561629e7ac" />
+        </GITable>
+        <GITable Alias="ARPayment" Name="PX.Objects.AR.ARPayment" Type="0" />
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="InventoryItem.itemStatus" Condition="E" IsExpression="1" Value1="AC" Operation="A" />
+        <SiteMap linkname="toDesignById">
+          <row Title="Catalog Web Upload - Item Price Table" Url="~/GenericInquiry/GenericInquiry.aspx?id=e802d5aa-9aae-4c79-a7f3-126382caaf51" ScreenID="GI955059" NodeID="d71cc3c7-ebb3-44c2-9e31-f43feffc07cc" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <FilterHeader FilterID="95f5f653-b6ec-f011-8370-0a640ff6d111" UserName="courtney@fedcoseeds.com" ViewName="Results" FilterName="SEEDS" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="8">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="d9d6cc37-00ec-f011-8370-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Trees" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="7">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="SCIONWOOD" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="TREEDRPSHP" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="f94c84b8-feeb-f011-8370-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Potatoes" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="5">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="POEDRPSHP" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="EXOTICS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="POTATOES" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="a686e328-feeb-f011-8370-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Bulbs" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="4">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="9326e61c-feeb-f011-8370-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="OGS" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="3">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="33423342-53ea-f011-8370-0a640ff6d111" UserName="emily@fedcoseeds.com" ViewName="Results" FilterName="TREES" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="2">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="SCIONWOOD" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="1" DataField="InventoryItem_dfltSiteID" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <MUIScreen IsPortal="0" WorkspaceID="6557c1c6-747e-45bb-9072-54f096598d61" Order="90" SubcategoryID="0b491e12-c58d-4e47-8a0d-96dd3a8ab395">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+        <SiteMap linkname="to1Screen">
+          <row Position="1" Title="Stock Items" Url="~/Pages/IN/IN202500.aspx" NodeID="f21272b4-6f90-4504-96fd-f825b085710b" ParentID="c45494a4-36f3-479f-b2de-d4fd01816970" SelectedUI="E">
+            <MUIScreen IsPortal="0" WorkspaceID="6557c1c6-747e-45bb-9072-54f096598d61" Order="5" SubcategoryID="6d40b0b6-18f4-4139-adac-8ec8cb2a17ea">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+            <MUIScreen IsPortal="0" WorkspaceID="b667a14e-51ec-407d-b660-4775cbc5e747" Order="30" SubcategoryID="6d40b0b6-18f4-4139-adac-8ec8cb2a17ea" />
+            <MUITile IsPortal="0" TileID="a6b07e24-2d8e-46e4-934b-171acfe3a791" WorkspaceID="6557c1c6-747e-45bb-9072-54f096598d61" Order="40" Title="New Stock Item" Icon="work" Parameters="" />
+          </row>
+        </SiteMap>
+      </row>
+      <row DesignID="2d376033-d575-4992-ab9a-c5df80cabe4a" Name="Stasha - Most Recent Pricing" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GITable Alias="InventoryItem" Name="PX.Objects.IN.InventoryItem" Type="0">
+          <GIRelation LineNbr="1" ChildTable="ARSalesPrice" IsActive="1" JoinType="L">
+            <GIOn LineNbr="1" ParentField="inventoryID" Condition="E" ChildField="inventoryID" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="10" SortOrder="10" IsActive="1" Field="dfltSiteID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="62151ff6-a3c8-4a4a-8ebd-160a6f7d10c7" />
+          <GIResult LineNbr="9" SortOrder="9" IsActive="1" Field="descr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5dc2947d-194f-4644-93a2-9c58928ca904" />
+        </GITable>
+        <GITable Alias="ARSalesPrice" Name="PX.Objects.AR.ARSalesPrice" Type="0">
+          <GIResult LineNbr="8" SortOrder="8" IsActive="1" Field="=[ARSalesPrice.PriceType]" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="059ba2c1-b739-4d3b-91a1-ee243d46cd7b" />
+          <GIResult LineNbr="7" SortOrder="7" IsActive="1" Field="priceType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c19d5d02-10cd-41f8-8e48-13a0ee7b0949" />
+          <GIResult LineNbr="6" SortOrder="6" IsActive="1" Field="salesPrice" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f47faea4-5e2d-47c0-aa41-3c2bf3b45448" />
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="expirationDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5feca897-3bf4-43fa-9016-8869cc5ab4da" />
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="effectiveDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2a31f7f9-f925-4688-a232-83f1c5692c85" />
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="custPriceClassID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b2031461-0ee8-4cd3-b144-bde11cf9b6cf" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="inventoryID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="9e2d9061-c630-4138-9999-d5597597d8b3" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="recordID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5b9c8ded-c368-4e33-888b-941ea6245fe6" />
+        </GITable>
+        <GIWhere LineNbr="2" IsActive="0" DataFieldName="ARSalesPrice.expirationDate" Condition="GE" IsExpression="0" Value1="@Today" Operation="A" />
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="ARSalesPrice.effectiveDate" Condition="GE" IsExpression="0" Value1="='04/01/2026'" Operation="A" />
+      </row>
+    </GIDesign>
+    <MUIWorkspace>
+      <row IsPortal="0" WorkspaceID="6557c1c6-747e-45bb-9072-54f096598d61" Order="23.53174" Title="Inventory" Icon="local_shipping" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSIN0000" IsSystem="0">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+      <row IsPortal="0" WorkspaceID="b667a14e-51ec-407d-b660-4775cbc5e747" Order="895" Title="Customer Service" Icon="people" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" IsSystem="0" />
+    </MUIWorkspace>
+    <MUISubcategory>
+      <row IsPortal="0" SubcategoryID="0b491e12-c58d-4e47-8a0d-96dd3a8ab395" Order="1024" Name="Reports" Icon="" IsSystem="0" />
+      <row IsPortal="0" SubcategoryID="6d40b0b6-18f4-4139-adac-8ec8cb2a17ea" Order="128" Name="Profiles" Icon="" IsSystem="0" />
+    </MUISubcategory>
+    <MUIArea>
+      <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+    </MUIArea>
+  </data>
+</data-set>

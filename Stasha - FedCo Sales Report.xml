@@ -1,0 +1,310 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="dfc55b6d-3c23-4ece-91ca-9c3ed120d274" Name="Stasha - FedCo Sales Report" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="6" IsActive="1" DataFieldName="=[StashaWarehouseGrouping.INSiteTo_Formula2ef46a9d9e74425585ce91bc12026fef]" />
+        <GIGroupBy LineNbr="4" IsActive="1" DataFieldName="=[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]" />
+        <GISort LineNbr="1" IsActive="1" DataFieldName="=[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]" SortOrder="A" />
+        <GITable Alias="StashaWeekofFY1" Name="ebd7e11e-1ccb-48b2-97d0-ab27929d9bde" Type="1">
+          <GIResult LineNbr="24" SortOrder="13" IsActive="1" Field="=IIF     (SUM         (             IIF(                 [StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=47,[SOLine.CuryExtPrice],0))=0,0,    (SUM(IIF([StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=48,[SOLine.CuryExtPrice],0)) - SUM(IIF([StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=47,[SOLine.CuryExtPrice],0)))/SUM(IIF([StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=47,[SOLine.CuryExtPrice],0)))/**100*/" Caption="FY48 To FY47 Percentage Difference" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="613af113-d288-4547-8fa8-d1e5f713904d" />
+          <GIResult LineNbr="23" SortOrder="12" IsActive="1" Caption="Date Range" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="eb9c4da9-b9a9-4e07-b64a-b724385b6d7e">
+            <column name="Field"><![CDATA[=switch(		[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	1	,'07/01-07/07',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	2	,'07/08-07/14',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	3	,'07/15-07/21',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	4	,'07/22-07/28',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	5	,'07/29-08/04',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	6	,'08/05-08/11',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	7	,'08/12-08/18',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	8	,'08/19-08/25',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	9	,'08/26-09/01',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	10	,'09/02-09/08',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	11	,'09/09-09/15',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	12	,'09/16-09/22',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	13	,'09/23-09/29',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	14	,'09/30-10/06',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	15	,'10/07-10/13',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	16	,'10/14-10/20',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	17	,'10/21-10/27',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	18	,'10/28-11/03',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	19	,'11/04-11/10',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	20	,'11/11-11/17',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	21	,'11/18-11/24',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	22	,'11/25-12/01',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	23	,'12/02-12/08',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	24	,'12/09-12/15',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	25	,'12/16-12/22',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	26	,'12/23-12/29',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	27	,'12/30-01/05',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	28	,'01/06-01/12',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	29	,'01/13-01/19',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	30	,'01/20-01/26',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	31	,'01/27-02/02',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	32	,'02/03-02/09',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	33	,'02/10-02/16',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	34	,'02/17-02/23',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	35	,'02/24-03/02',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	36	,'03/03-03/09',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	37	,'03/10-03/16',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	38	,'03/17-03/23',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	39	,'03/24-03/30',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	40	,'03/31-04/06',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	41	,'04/07-04/13',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	42	,'04/14-04/20',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	43	,'04/21-04/27',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	44	,'04/28-05/04',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	45	,'05/05-05/11',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	46	,'05/12-05/18',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	47	,'05/19-05/25',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	48	,'05/26-06/01',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	49	,'06/02-06/08',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	50	,'06/09-06/15',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	51	,'06/16-06/22',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	52	,'06/23-06/29',[StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587]=	53	,'06/30-07/06')]]></column>
+          </GIResult>
+          <GIResult LineNbr="22" SortOrder="11" IsActive="1" Field="=SUM(IIF([StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=48,[SOLine.CuryExtPrice],0)) - SUM(IIF([StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=47,[SOLine.CuryExtPrice],0))" SchemaField="SOLine.CuryExtPrice" Caption="FY48 To FY47 SO Line Revenue Difference" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="9b25bc9e-1124-4cd9-b9ff-a9947375fe8b" />
+          <GIResult LineNbr="21" SortOrder="10" IsActive="1" Field="=SUM(IIF([StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=46,[SOLine.CuryExtPrice],0))" SchemaField="SOLine.CuryExtPrice" Caption="FY46 SO Line Revenue" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="0cd9ced8-05e7-4fd0-852d-356fa554323d" />
+          <GIResult LineNbr="17" SortOrder="9" IsActive="1" Field="=SUM(IIF([StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=48,[SOLine.CuryExtPrice],0))" SchemaField="SOLine.CuryExtPrice" Caption="FY48 SO Line Revenue" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="0aa42035-6dd3-439b-b241-54f3aa3956e2" />
+          <GIResult LineNbr="16" SortOrder="8" IsActive="1" Field="=SUM(IIF([StashaWeekofFY1.DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1]=47,[SOLine.CuryExtPrice],0))" SchemaField="SOLine.CuryExtPrice" Caption="FY47 SO Line Revenue" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="79781b54-6268-43f8-9fe1-3084497a2689" />
+          <GIResult LineNbr="15" SortOrder="7" IsActive="1" Field="=CInt([StashaWeekofFY1.DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587])" SchemaField="DateInfo.Month" Caption="FY Week" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="0dd03cda-691a-49b6-bbee-9b639f6ec861" />
+          <GIResult LineNbr="14" SortOrder="6" IsActive="1" Field="DateInfo_Formula5f5231317ed344e6acb8b60a26d2afe1" Caption="FY" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="41a184d7-8fa3-4fa1-aa18-4ed83bbec4f9" />
+        </GITable>
+        <GITable Alias="StashaWarehouseGrouping" Name="8408d3b7-9893-413e-af2c-824b8be3378e" Type="1">
+          <GIResult LineNbr="25" SortOrder="14" IsActive="1" Field="=[StashaWarehouseGrouping.INSiteTo_Formula2ef46a9d9e74425585ce91bc12026fef]" Caption="Branch" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f7df33ba-7806-4544-b8ac-6f513cb7da78" />
+        </GITable>
+        <GITable Alias="SOOrder" Name="PX.Objects.SO.SOOrder" Type="0">
+          <GIResult LineNbr="12" SortOrder="5" IsActive="0" Field="=MAX([SOOrder.DetailExtPriceTotal])" Caption="Detail Total" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="1c85dc37-1959-4644-8199-560277829eb9" />
+          <GIResult LineNbr="9" SortOrder="3" IsActive="0" Field="orderNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="95688a73-3051-43b8-9b83-389a4170d257" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="0" Field="=right(MIN([SOLine.OrderDate]),5)" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d151c5c6-7ec4-4184-9c4b-5c33313449bc" />
+        </GITable>
+        <GITable Alias="SOLine" Name="PX.Objects.SO.SOLine" Type="0">
+          <GIRelation LineNbr="4" ChildTable="StashaWarehouseGrouping" IsActive="1" JoinType="L">
+            <GIOn LineNbr="5" ParentField="siteID" Condition="E" ChildField="INSiteTo_siteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="3" ChildTable="StashaWeekofFY1" IsActive="1" JoinType="L">
+            <GIOn LineNbr="4" ParentField="SOLine.OrderDate" Condition="E" ChildField="DateInfo_date" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="2" ChildTable="InventoryItem" IsActive="1" JoinType="L">
+            <GIOn LineNbr="3" ParentField="inventoryID" Condition="E" ChildField="inventoryID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="1" ChildTable="SOOrder" IsActive="1" JoinType="L">
+            <GIOn LineNbr="2" ParentField="orderNbr" Condition="E" ChildField="orderNbr" Operation="A" />
+            <GIOn LineNbr="1" ParentField="orderType" Condition="E" ChildField="orderType" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="30" SortOrder="16" IsActive="1" Field="=CDATE(MAX([SOLine.OrderDate]))" SchemaField="DateInfo.Date" Caption="End Date" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="1a190816-5e30-47f2-bc78-017c69627272" />
+          <GIResult LineNbr="29" SortOrder="15" IsActive="1" Field="=CDATE(MIN([SOLine.OrderDate]))" SchemaField="DateInfo.Date" Caption="Beginning Date" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b3e19ad1-2ea5-4166-a556-d0ff7c20f260" />
+          <GIResult LineNbr="10" SortOrder="4" IsActive="0" Field="curyExtPrice" Caption="Extended SO Line Price" IsVisible="1" DefaultNav="1" TotalAggregateFunction="SUM" QuickFilter="0" FastFilter="0" RowID="3fb67bb6-66a9-4674-a5bf-0d68a9809e9a" />
+          <GIResult LineNbr="3" SortOrder="2" IsActive="1" Field="siteID" Caption="SO Line Warehouse" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="6e6372ac-15ff-4471-9410-547e74899b2e" />
+        </GITable>
+        <GITable Alias="InventoryItem" Name="PX.Objects.IN.InventoryItem" Type="0" />
+        <GITable Alias="DateInfo" Name="PX.SM.DateInfo" Type="0" />
+        <GIWhere LineNbr="14" IsActive="1" DataFieldName="InventoryItem.inventoryCD" Condition="NL" IsExpression="0" Value1="='GIFTCERT'" Operation="A" />
+        <GIWhere LineNbr="13" IsActive="1" DataFieldName="InventoryItem.inventoryCD" Condition="NE" IsExpression="0" Value1="='00034125'" Operation="A" />
+        <GIWhere LineNbr="12" IsActive="1" DataFieldName="InventoryItem.inventoryCD" Condition="NE" IsExpression="0" Value1="='00034458'" Operation="A" />
+        <GIWhere LineNbr="11" IsActive="1" DataFieldName="InventoryItem.inventoryCD" Condition="NE" IsExpression="0" Value1="='00034114'" Operation="A" />
+        <GIWhere LineNbr="10" IsActive="1" DataFieldName="InventoryItem.inventoryCD" Condition="NE" IsExpression="0" Value1="='MEMBERSHIP'" Operation="A" />
+        <GIWhere LineNbr="9" IsActive="1" DataFieldName="InventoryItem.inventoryCD" Condition="NL" IsExpression="0" Value1="='CATALOG'" Operation="A" />
+        <GIWhere LineNbr="8" IsActive="1" DataFieldName="InventoryItem.inventoryCD" Condition="NL" IsExpression="0" Value1="='DONATION'" Operation="A" />
+        <GIWhere LineNbr="6" IsActive="1" DataFieldName="SOOrder.status" Condition="NE" IsExpression="0" Value1="L" Operation="A" />
+        <GIWhere LineNbr="5" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="0" Value1="='SO'" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="4" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="0" Value1="='GO'" Operation="O" />
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="0" Value1="='DP'" Operation="O" />
+        <GIWhere LineNbr="2" IsActive="1" OpenBrackets="(" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="0" Value1="='IN'" Operation="O" />
+        <GIWhere LineNbr="1" IsActive="0" DataFieldName="SOOrder.orderDate" Condition="B" IsExpression="0" Value1="06/01/2025" Value2="07/30/2025" Operation="A" />
+        <SiteMap linkname="toDesignById">
+          <row Title="SO Line FedCo Revenue Report" Url="~/genericinquiry/genericinquiry.aspx?id=dfc55b6d-3c23-4ece-91ca-9c3ed120d274" ScreenID="GI955035" NodeID="38e7bef5-934c-476e-b990-3412e44021c3" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <FilterHeader FilterID="72c0ed04-53df-f011-8370-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Revenue Report" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="10" RefNoteID="7ac0ed04-53df-f011-8370-0a640ff6d111">
+              <PivotTable ScreenID="GI955035" PivotTableID="1000331" Name="7ac0ed04-53df-f011-8370-0a640ff6d111">
+                <PivotField PivotFieldID="1574" Type="0" Expression="=[StashaWeekofFY1_Formula9b25bc9e11244cd9b9ffa9947375fe8b]" Transformation="" Order="3" Caption="FY48 To FY47 SO Line Revenue Difference" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="855b57b2-57df-f011-8370-0a640ff6d111" />
+                <PivotField PivotFieldID="1573" Type="2" Expression="=[StashaWeekofFY1_Formula0dd03cda691a49b6bbee9b639f6ec861]" Transformation="" Order="1" Caption="FY Week" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="9a7c659e-57df-f011-8370-0a640ff6d111" />
+                <PivotField PivotFieldID="1570" Type="0" Expression="=[StashaWeekofFY1_Formula79781b54626843f89fe13084497a2689]" Transformation="" Order="2" Caption="FY47 SO Line Revenue" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="ccf97c8c-53df-f011-8370-0a640ff6d111" />
+                <PivotField PivotFieldID="1567" Type="0" Expression="=[StashaWeekofFY1_Formula0aa420356dd3439bb24154f3aa3956e2]" Transformation="" Order="1" Caption="FY48 SO Line Revenue" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="973f0e1d-53df-f011-8370-0a640ff6d111" />
+                <PivotField PivotFieldID="1566" Type="2" Expression="=[StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78]" Transformation="" Order="2" Caption="Branch" Aggregate="1" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="57aefd10-53df-f011-8370-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="305b29b1-62d4-f011-836d-0a640ff6d111" UserName="jgoff@fedcoseeds.com" ViewName="Results" FilterName="BULBS" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="9">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="1c8a2a6d-47d4-f011-836d-0a640ff6d111" UserName="courtney@fedcoseeds.com" ViewName="Results" FilterName="SEEDS" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="8">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="SOLine_Formula1a1908165e3047f2bc78017c69627272" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="SOLine_Formulab3e19ad12ea54166a556d0ff7c20f260" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78" Condition="0" ValueSt="Seeds" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="cf4a6d2b-41d1-f011-836d-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="BULBS" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="6">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78" Condition="0" ValueSt="BULBS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="56b4fadc-40d1-f011-836d-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="SEEDS" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="5">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="4a15b3d6-4bd0-f011-836d-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="Trees" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="4">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="StashaWeekofFY1_Formula0dd03cda691a49b6bbee9b639f6ec861" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="4dd2481f-4bd0-f011-836d-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="POE" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="3">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78" Condition="0" ValueSt="POE" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="4e342eef-4ad0-f011-836d-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="OGS" IsDefault="0" IsShared="1" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="2">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="StashaWarehouseGrouping_Formulaf7df33ba78064544b8ac6f513cb7da78" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <MUIScreen IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="795872" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+      <row DesignID="8408d3b7-9893-413e-af2c-824b8be3378e" Name="Stasha - Warehouse Grouping" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GITable Alias="INSiteTo" Name="PX.Objects.GL.INSiteTo" Type="0">
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="descr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="6414f8a1-2283-4930-9b89-c548c7919812" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="=SWITCH([INSiteTo.SiteID]=6950 or [INSiteTo.SiteID] = 10806 or [INSiteTo.SiteID] = 10809 or [INSiteTo.SiteID] = 10803,'POE', [INSiteTo.SiteID] = 9627 or [INSiteTo.SiteID] = 5753, 'BULBS', [INSiteTo.SiteID] = 5 or [INSiteTo.SiteID] = 10811 or [INSiteTo.SiteID] = 6968, 'OGS', [INSiteTo.SiteID] = 6944 or [INSiteTo.SiteID] = 10813 or [INSiteTo.SiteID] = 8, 'TREES', [INSiteTo.SiteID] = 9, 'SEEDS',  [INSiteTo.SiteID] = 10793, 'HEADOFFICE',  [INSiteTo.SiteID] = 9624, 'TREESCAT')" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2ef46a9d-9e74-4255-85ce-91bc12026fef" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="siteID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d3871116-080f-4d53-b2d2-8a33660a05f5" />
+        </GITable>
+      </row>
+      <row DesignID="ebd7e11e-1ccb-48b2-97d0-ab27929d9bde" Name="Stasha - Week of FY-1" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="3" IsActive="0" DataFieldName="DateInfo.dateInt" />
+        <GIGroupBy LineNbr="2" IsActive="0" DataFieldName="DateInfo.Month" />
+        <GIGroupBy LineNbr="1" IsActive="0" DataFieldName="DateInfo.Day" />
+        <GITable Alias="DateInfo" Name="PX.SM.DateInfo" Type="0">
+          <GIResult LineNbr="12" SortOrder="7" IsActive="1" Field="month" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="108bce24-0f4e-4f98-b516-31ae92e79669" />
+          <GIResult LineNbr="11" SortOrder="6" IsActive="1" Field="=switch(&#x9;&#x9;&#x9;&#x9; [DateInfo.Month] = 7,'01', [DateInfo.Month] = 8,'02', [DateInfo.Month] = 9,'03', [DateInfo.Month] = 10,'04', [DateInfo.Month] = 11,'05', [DateInfo.Month] = 12,'06', [DateInfo.Month] = 1,'07', [DateInfo.Month] = 2,'08', [DateInfo.Month] = 3,'09', [DateInfo.Month] = 4,'10', [DateInfo.Month] = 5,'11', [DateInfo.Month] = 6,'12')" Caption="FY Month" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d73aebcb-f7ef-4c9c-b373-01db98823bb4" />
+          <GIResult LineNbr="10" SortOrder="5" IsActive="1" Field="=switch(&#x9;&#x9;&#x9;&#x9;    [DateInfo.Date_Day]&gt;= 1 and [DateInfo.Date_Day] &lt;= 7,1,&#x9;   [DateInfo.Date_Day]&gt;=8 and [DateInfo.Date_Day] &lt;=14,2,    [DateInfo.Date_Day]&gt;= 15 and [DateInfo.Date_Day] &lt;= 21,3,&#x9;    [DateInfo.Date_Day]&gt;= 22 and [DateInfo.Date_Day] &lt;= 28,4,&#x9;    [DateInfo.Date_Day]&gt;= 29 and [DateInfo.Date_Day] &lt;= 31,5    )" Caption="FY Week of Month" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cac17ccd-ddc6-4e0b-bc7b-5ebb87faa200" />
+          <GIResult LineNbr="9" SortOrder="4" IsActive="1" Field="dateInt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="75a5c1b3-d8ce-4ab7-82b6-54bd0e10da61" />
+          <GIResult LineNbr="8" SortOrder="3" IsActive="1" Field="date" Caption="FY Date" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4cedccde-9f88-4084-be86-b620cc34d57a" />
+          <GIResult LineNbr="7" SortOrder="2" IsActive="1" Field="=switch([DateInfo.DateInt]&gt;=20230701 and [DateInfo.DateInt] &lt;= 20240630,46,[DateInfo.DateInt]&gt;=20240701 and [DateInfo.DateInt] &lt;= 20250630,47,[DateInfo.DateInt]&gt;=20250701 and [DateInfo.DateInt] &lt;= 20260630,48,[DateInfo.DateInt]&gt;=20260701 and [DateInfo.DateInt] &lt;= 20270630,49,[DateInfo.DateInt]&gt;=20270701 and [DateInfo.DateInt] &lt;= 20280630,50,)" Caption="FY" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5f523131-7ed3-44e6-acb8-b60a26d2afe1" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Caption="FY Week" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="17ddb864-e49e-4b42-9b0c-5f75a4e94587">
+            <column name="Field"><![CDATA[=switch(						[DateInfo.Month] = 	07	and [DateInfo.Day] <=	07	,	01	,[DateInfo.Month] = 	07	and [DateInfo.Day] <=	14	,	02	,[DateInfo.Month] = 	07	and [DateInfo.Day] <=	21	,	03	,[DateInfo.Month] = 	07	and [DateInfo.Day] <=	28	,	04	,[DateInfo.Month] = 	07	and [DateInfo.Day] <=	31	,	05	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	04	,	05	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	11	,	06	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	18	,	07	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	25	,	08	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	31	,	09	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	01	,	09	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	08	,	10	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	15	,	11	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	22	,	12	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	29	,	13	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	30	,	14	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	06	,	14	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	13	,	15	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	20	,	16	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	27	,	17	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	31	,	18	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	03	,	18	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	10	,	19	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	17	,	20	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	24	,	21	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	30	,	22	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	01	,	22	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	08	,	23	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	15	,	24	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	22	,	25	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	29	,	26	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	31	,	27	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	05	,	27	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	12	,	28	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	19	,	29	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	26	,	30	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	31	,	31	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	02	,	31	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	09	,	32	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	16	,	33	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	23	,	34	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	29	,	35	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	02	,	35	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	09	,	36	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	16	,	37	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	23	,	38	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	30	,	39	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	31	,	40	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	06	,	40	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	13	,	41	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	20	,	42	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	27	,	43	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	30	,	44	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	04	,	44	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	11	,	45	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	18	,	46	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	25	,	47	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	31	,	48	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	01	,	48	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	08	,	49	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	15	,	50	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	22	,	51	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	30	,	52	)]]></column>
+          </GIResult>
+        </GITable>
+        <GIWhere LineNbr="1" IsActive="0" DataFieldName="DateInfo.date" Condition="B" IsExpression="0" Value1="07/01/2023" Value2="06/30/2030" Operation="A" />
+      </row>
+    </GIDesign>
+    <MUIWorkspace>
+      <row IsPortal="1" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="5" Title="Data Views" Icon="poll" IsSystem="1">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+      <row IsPortal="0" WorkspaceID="bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb" Order="21.7373" Title="Data Views" Icon="poll" IsSystem="1">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+    </MUIWorkspace>
+    <MUISubcategory>
+      <row IsPortal="1" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+    </MUISubcategory>
+  </data>
+</data-set>

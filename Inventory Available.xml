@@ -1,0 +1,464 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="331c728d-5a9d-49d7-86bc-ad7f637aeb9c" Name="Inventory Available" FilterColCount="3" PageSize="0" ExportTop="0" PrimaryScreenIDNew="IN202500" NewRecordCreationEnabled="1" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="1" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;">
+        <GINavigationScreen Link="IN202500" LineNbr="2" SortOrder="2" WindowMode="L" IsActive="1" Icon="visibility" NoteID="6fd19412-8c35-ef11-835b-0a640ff6d111">
+          <GINavigationParameter LineNbr="2" FieldName="InventoryCD" ParameterName="InventoryItem.inventoryCD" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="IN202500" LineNbr="1" SortOrder="1" WindowMode="S" IsActive="1" NoteID="6dd19412-8c35-ef11-835b-0a640ff6d111">
+          <GINavigationParameter LineNbr="1" FieldName="InventoryCD" ParameterName="InventoryItem.inventoryCD" IsExpression="0" />
+        </GINavigationScreen>
+        <GISort LineNbr="3" IsActive="1" DataFieldName="INItemXRef.alternateID" SortOrder="A" />
+        <GISort LineNbr="2" IsActive="0" DataFieldName="=CInt([CSAnswers.Value])" SortOrder="A" />
+        <GISort LineNbr="1" IsActive="0" DataFieldName="InventoryItem.InventoryCD" SortOrder="A" />
+        <GITable Alias="InventoryItemCurySettings" Name="PX.Objects.IN.InventoryItemCurySettings" Type="0">
+          <GIResult LineNbr="18" SortOrder="18" IsActive="1" Field="pendingStdCost" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="ed9b4ccd-dbc5-4fcd-b2ac-4c1a7c3ad686" />
+          <GIResult LineNbr="17" SortOrder="17" IsActive="1" Field="stdCost" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="4e34a2be-b9db-4e79-b42d-a5dcb662c72e" />
+          <GIResult LineNbr="16" SortOrder="16" IsActive="1" Field="basePrice" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="45eb3853-df82-4230-9cbf-dccb751d8442" />
+          <GIResult LineNbr="12" SortOrder="12" IsActive="1" Field="dfltSiteID" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="8ca2e728-d2d6-4739-a363-001ac86101b8" />
+        </GITable>
+        <GITable Alias="InventoryItem" Name="PX.Objects.IN.InventoryItem" Type="0">
+          <GIRelation LineNbr="7" ChildTable="CSAnswers" IsActive="1" JoinType="L">
+            <GIOn LineNbr="9" ParentField="CSAnswers.AttributeID" Condition="E" ChildField="='PARENTCODE'" Operation="A" />
+            <GIOn LineNbr="8" ParentField="InventoryItem.NoteID" Condition="E" ChildField="CSAnswers.RefNoteID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="6" ChildTable="INItemXRef" IsActive="1" JoinType="L">
+            <GIOn LineNbr="7" ParentField="INItemXRef.Descr" Condition="E" ChildField="='Catalog ID'" Operation="A" />
+            <GIOn LineNbr="6" ParentField="InventoryItem.InventoryID" Condition="E" ChildField="INItemXRef.InventoryID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="5" ChildTable="INSiteStatus" IsActive="1" JoinType="L">
+            <GIOn LineNbr="5" ParentField="inventoryID" Condition="E" ChildField="inventoryID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="4" ChildTable="InventoryItemCurySettings" IsActive="1" JoinType="L">
+            <GIOn LineNbr="4" ParentField="Branch.BaseCuryID" Condition="E" ChildField="InventoryItemCurySettings.CuryID" Operation="A" />
+            <GIOn LineNbr="3" ParentField="InventoryItem.InventoryID" Condition="E" ChildField="InventoryItemCurySettings.InventoryID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="3" ChildTable="Branch" IsActive="1" JoinType="C" />
+          <GIRelation LineNbr="2" ChildTable="BAccountR" IsActive="1" JoinType="L">
+            <GIOn LineNbr="2" ParentField="preferredVendorID" Condition="E" ChildField="bAccountID" Operation="O" />
+          </GIRelation>
+          <GIRelation LineNbr="1" ChildTable="INItemClass" IsActive="1" JoinType="L">
+            <GIOn LineNbr="1" ParentField="ItemClassID" Condition="E" ChildField="ItemClassID" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="23" SortOrder="23" IsActive="1" Field="itemStatus" IsVisible="0" DefaultNav="1" QuickFilter="1" FastFilter="1" RowID="da42ecae-bdfd-452c-9d08-0ab1288a0245" />
+          <GIResult LineNbr="22" SortOrder="22" IsActive="1" Field="productWorkgroupID" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="d151daf8-1599-4b18-959a-39ffbe661b55" />
+          <GIResult LineNbr="21" SortOrder="21" IsActive="1" Field="priceWorkgroupID" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="dfdb115d-994b-44ee-8558-8dc030dc3160" />
+          <GIResult LineNbr="20" SortOrder="20" IsActive="1" Field="priceClassID" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="c4263998-c10f-41c6-8d78-71b91489dfd3" />
+          <GIResult LineNbr="19" SortOrder="19" IsActive="1" Field="markupPct" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="f06ce593-b80d-4a04-a020-4e9c7c7e4a33" />
+          <GIResult LineNbr="15" SortOrder="15" IsActive="1" Field="purchaseUnit" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="6511a132-1c24-4f71-91f8-4204d04e7bed" />
+          <GIResult LineNbr="14" SortOrder="14" IsActive="1" Field="salesUnit" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="dd5c9acf-d2cd-4f82-8fcb-3b1a510c57a2" />
+          <GIResult LineNbr="13" SortOrder="13" IsActive="1" Field="baseUnit" IsVisible="1" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="63b60111-770e-4fff-b777-5e93c1acdb75" />
+          <GIResult LineNbr="11" SortOrder="11" IsActive="1" Field="valMethod" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="d878b07b-4086-49d5-a671-11114433bed5" />
+          <GIResult LineNbr="10" SortOrder="10" IsActive="1" Field="lotSerClassID" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="26a4dc05-b4ad-4b93-9592-18f4f2534321" />
+          <GIResult LineNbr="9" SortOrder="9" IsActive="1" Field="taxCategoryID" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="afa5589f-955e-40d7-bbf2-40adcfcbfd38" />
+          <GIResult LineNbr="8" SortOrder="8" IsActive="1" Field="postClassID" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="ae80ef40-9c48-4c50-b7b1-e7b2bcbec6be" />
+          <GIResult LineNbr="7" SortOrder="7" IsActive="1" Field="itemClassID" IsVisible="0" DefaultNav="0" QuickFilter="1" FastFilter="1" RowID="53362783-6109-4a74-974f-f456bc3b8638" />
+          <GIResult LineNbr="6" SortOrder="6" IsActive="1" Field="kitItem" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="7d22d590-8ccd-4d81-ab2c-4e37b7108244" />
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="itemType" IsVisible="0" DefaultNav="0" QuickFilter="1" FastFilter="1" RowID="22637844-e315-4181-9944-57a154ee76ca" />
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="descr" IsVisible="1" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="56bd134f-703c-4775-943e-084baafb0527" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="InventoryCD" IsVisible="1" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="abdba4e0-8dea-4126-853c-91b99b213651" />
+        </GITable>
+        <GITable Alias="INSiteStatus" Name="PX.Objects.IN.INSiteStatus" Type="0">
+          <GIResult LineNbr="29" SortOrder="29" IsActive="1" Field="qtyPOOrders" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="c1292ce4-06bf-4d1a-9af7-a5c7655dbb93" />
+          <GIResult LineNbr="28" SortOrder="28" IsActive="1" Field="qtyPOPrepared" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5e869424-fbc9-4843-9fc0-e8382065cd81" />
+          <GIResult LineNbr="27" SortOrder="27" IsActive="1" Field="qtyOnHand" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="18378428-b73d-4a9b-a53f-09bd421a1f07" />
+          <GIResult LineNbr="26" SortOrder="26" IsActive="1" Field="qtyHardAvail" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="99eecfc1-d1c7-4361-a4b3-f8cc8fe781e9" />
+          <GIResult LineNbr="25" SortOrder="25" IsActive="1" Field="qtyAvail" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="b1bd4bef-1d0a-4873-b00e-519ab5b64f60" />
+          <GIResult LineNbr="24" SortOrder="24" IsActive="1" Field="qtyActual" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cfd76ed6-7f3c-4f43-9cbc-07f17f213b92" />
+        </GITable>
+        <GITable Alias="INItemXRef" Name="PX.Objects.IN.INItemXRef" Type="0">
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="=[INItemXRef.AlternateID]" Caption="Catalog ID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="fcc067c2-b6cc-4cfa-9f82-6b221a7c493b" />
+        </GITable>
+        <GITable Alias="INItemClass" Name="PX.Objects.IN.INItemClass" Type="0" />
+        <GITable Alias="CSAttribute" Name="PX.Objects.CS.CSAttribute" Type="0" />
+        <GITable Alias="CSAnswers" Name="PX.Objects.CS.CSAnswers" Type="0">
+          <GIRelation LineNbr="8" ChildTable="CSAttribute" IsActive="1" JoinType="L">
+            <GIOn LineNbr="10" ParentField="attributeID" Condition="E" ChildField="attributeID" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="=[CSAnswers.Value]" Caption="Parent Code" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="badd8558-540c-4c1b-b9bb-86d1aa973861" />
+        </GITable>
+        <GITable Alias="Branch" Name="PX.Objects.GL.Branch" Type="0" />
+        <GITable Alias="BAccountR" Name="PX.Objects.CR.BAccount" Type="0" />
+        <GIWhere LineNbr="9" IsActive="1" DataFieldName="InventoryItem.postClassID" Condition="E" IsExpression="1" Value1="GOODS" Operation="A" />
+        <GIWhere LineNbr="8" IsActive="1" DataFieldName="InventoryItem.itemType" Condition="E" IsExpression="1" Value1="F" Operation="A" />
+        <GIWhere LineNbr="7" IsActive="1" DataFieldName="Branch.branchID" Condition="E" IsExpression="0" Value1="@branch" Operation="A" />
+        <GIWhere LineNbr="6" IsActive="1" DataFieldName="InventoryItem.isTemplate" Condition="NE" IsExpression="0" Value1="true" Operation="A" />
+        <GIWhere LineNbr="5" IsActive="1" DataFieldName="InventoryItem.itemStatus" Condition="NE" IsExpression="1" Value1="DE" Operation="A" />
+        <GIWhere LineNbr="4" IsActive="1" DataFieldName="InventoryItem.itemStatus" Condition="NE" IsExpression="1" Value1="NR" Operation="A" />
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="InventoryItem.itemStatus" Condition="NE" IsExpression="1" Value1="NS" Operation="A" />
+        <GIWhere LineNbr="2" IsActive="1" DataFieldName="InventoryItem.itemStatus" Condition="NE" IsExpression="1" Value1="IN" Operation="A" />
+        <GIWhere LineNbr="1" IsActive="1" DataFieldName="InventoryItem.stkItem" Condition="E" IsExpression="1" Value1="True" Value2="False" Operation="A" />
+        <SiteMap linkname="toDesignById">
+          <row Title="Inventory Available" Url="~/GenericInquiry/GenericInquiry.aspx?id=331c728d-5a9d-49d7-86bc-ad7f637aeb9c" ScreenID="GI640647" NodeID="5509f662-673c-4db9-991e-00f1d9816b9a" ParentID="00000000-0000-0000-0000-000000000000" SelectedUI="E">
+            <FilterHeader FilterID="f2a7596f-de01-f111-8371-0a640ff6d111" UserName="courtney@fedcoseeds.com" ViewName="Results" FilterName="Seeds -BULK" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="22">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="INItemXRef_Formulafcc067c2b6cc4cfa9f826b221a7c493b" Condition="9" ValueSt="X" CloseBrackets="1" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="1" DataField="InventoryItem_descr" Condition="9" ValueSt="Bulk" ValueSt2="" CloseBrackets="0" Operator="1" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="836d165d-de01-f111-8371-0a640ff6d111" UserName="courtney@fedcoseeds.com" ViewName="Results" FilterName="Seeds All" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="21">
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemType" Condition="0" ValueSt="" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="SEEDS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="724e1510-8e32-f011-8367-0a640ff6d111" UserName="jdelucia@fedcoseeds.com" ViewName="Results" FilterName="Bulbs Inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="20" RefNoteID="764e1510-8e32-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="Bulbs" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000219" Name="764e1510-8e32-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="1061" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="4bcc2122-8e32-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1060" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="48cc2122-8e32-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1059" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="294f1e1c-8e32-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1058" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="274f1e1c-8e32-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1057" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="3" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="a7051b16-8e32-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1056" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="2" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="a3051b16-8e32-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1055" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="1" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="a0051b16-8e32-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="b3e80563-9231-f011-8367-0a640ff6d111" UserName="jdelucia@fedcoseeds.com" ViewName="Results" FilterName="Seeds Inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="18" RefNoteID="bee80563-9231-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="Seeds" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000215" Name="bee80563-9231-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="1048" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="c6e80563-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1047" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c5e80563-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1046" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c4e80563-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1045" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c3e80563-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1044" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c2e80563-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1043" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c1e80563-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1042" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="bfe80563-9231-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="fe7194f6-9131-f011-8367-0a640ff6d111" UserName="tgrant@fedcoseeds.com" ViewName="Results" FilterName="Live seed inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="16" RefNoteID="067294f6-9131-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="seeds" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000213" Name="067294f6-9131-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="1034" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="0981b308-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1033" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="ef80b308-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1032" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="e480b308-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1031" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c1b19c02-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1030" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="b7b19c02-9231-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1029" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="03ca9afc-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1028" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="edc99afc-9131-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="613245b4-9131-f011-8367-0a640ff6d111" UserName="jdelucia@fedcoseeds.com" ViewName="Results" FilterName="OGS Inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="15" RefNoteID="653245b4-9131-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000212" Name="653245b4-9131-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="1027" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="39d55fc0-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1026" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="27d55fc0-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1025" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="22d55fc0-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1024" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="e14351ba-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1023" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="a64251ba-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1022" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="8e4251ba-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1021" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="923245b4-9131-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="0e447e41-9131-f011-8367-0a640ff6d111" UserName="jdelucia@fedcoseeds.com" ViewName="Results" FilterName="Trees Inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="14" RefNoteID="12447e41-9131-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="trees" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000211" Name="12447e41-9131-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="1020" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="7b2daa59-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1019" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="462daa59-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1018" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="867aae53-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1017" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="187aae53-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1016" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="fa79ae53-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1015" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="1bbba54d-9131-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1014" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="08bba54d-9131-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="7130bdd4-9031-f011-8367-0a640ff6d111" UserName="tgrant@fedcoseeds.com" ViewName="Results" FilterName="Live OGS inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="13" RefNoteID="7e30bdd4-9031-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000210" Name="7e30bdd4-9031-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="1013" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="2016e8f2-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1012" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c382eeec-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1011" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="783cdce6-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1010" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="1318c9e0-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1009" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="e717c9e0-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1008" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="75afb9da-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1007" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="5cafb9da-9031-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="b9ef3e08-9031-f011-8367-0a640ff6d111" UserName="tgrant@fedcoseeds.com" ViewName="Results" FilterName="Live tree inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="12" RefNoteID="beef3e08-9031-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000209" Name="beef3e08-9031-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="1006" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="9edf4726-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1005" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="7de54c20-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1004" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="c6e44c20-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1003" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="1374521a-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1002" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="e373521a-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1001" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="9f73521a-9031-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="1000" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="f0195a14-9031-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="063f1e2e-8f31-f011-8367-0a640ff6d111" UserName="efulton@fedcoseeds.com" ViewName="Results" FilterName="Live Trees Inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="11" RefNoteID="0b3f1e2e-8f31-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="Trees" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000208" Name="0b3f1e2e-8f31-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="999" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="f902ac5e-8f31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="998" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="f17c6552-8f31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="997" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="7d0b524c-8f31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="996" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="e00a524c-8f31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="995" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="5b382540-8f31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="994" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="cb372540-8f31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="993" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="0ae1263a-8f31-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="265acd78-8e31-f011-8367-0a640ff6d111" UserName="gingerd@fedcoseeds.com" ViewName="Results" FilterName="live tree surplus inventory" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="10" RefNoteID="2a5acd78-8e31-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000207" Name="2a5acd78-8e31-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="992" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="a668149d-8e31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="991" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="38151b97-8e31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="990" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="f7bbe290-8e31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="989" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="f0bbe290-8e31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="988" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="dcbbe290-8e31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="987" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="334ad384-8e31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="986" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="074ad384-8e31-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="f96878da-8c31-f011-8367-0a640ff6d111" UserName="ann@fedcoseeds.com" ViewName="Results" FilterName="Trees Surplus 1" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="9" RefNoteID="d06673e0-8c31-f011-8367-0a640ff6d111">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="TREES" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000206" Name="d06673e0-8c31-f011-8367-0a640ff6d111">
+                <PivotField PivotFieldID="985" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="22cba673-8d31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="983" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="09d154ff-8c31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="982" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="ad9ac9f8-8c31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="981" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="a09ac9f8-8c31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="980" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="809ac9f8-8c31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="979" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="362787f2-8c31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="978" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="2a2787f2-8c31-f011-8367-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="4f907eda-1330-f011-8366-0a640ff6d111" UserName="jennifer@fedcoseeds.com" ViewName="Results" FilterName="Trees Surplus" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="6" RefNoteID="53907eda-1330-f011-8366-0a640ff6d111">
+              <FilterRow FilterRowNbr="4" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="6" ValueSt="tree" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItem_itemStatus" Condition="0" ValueSt="AC" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="0" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemType" Condition="0" ValueSt="" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="0" FilterType="1" />
+              <PivotTable ScreenID="GI640647" PivotTableID="1000204" Name="53907eda-1330-f011-8366-0a640ff6d111">
+                <PivotField PivotFieldID="984" Type="2" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="6" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="faa74967-8d31-f011-8367-0a640ff6d111" />
+                <PivotField PivotFieldID="977" Type="0" Expression="=[INSiteStatus_qtyAvail]" Transformation="" Order="1" Caption="Qty. Available" Aggregate="0" CalculationType="0" ShowTotal="0" SortOrder="-1" SortType="0" Collapsed="0" Width="100" NoteID="07096aed-1330-f011-8366-0a640ff6d111" />
+                <PivotField PivotFieldID="976" Type="2" Expression="=[InventoryItem_itemStatus]" Transformation="" Order="2" Caption="Item Status" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="473a65e7-1330-f011-8366-0a640ff6d111" />
+                <PivotField PivotFieldID="975" Type="2" Expression="=[InventoryItem_itemClassID]" Transformation="" Order="1" Caption="Item Class" Aggregate="0" CalculationType="0" ShowTotal="1" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="403a65e7-1330-f011-8366-0a640ff6d111" />
+                <PivotField PivotFieldID="974" Type="2" Expression="=[InventoryItem_InventoryCD]" Transformation="" Order="3" Caption="Inventory ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="39337ee0-1330-f011-8366-0a640ff6d111" />
+                <PivotField PivotFieldID="973" Type="2" Expression="=[InventoryItem_descr]" Transformation="" Order="5" Caption="Description" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="34337ee0-1330-f011-8366-0a640ff6d111" />
+                <PivotField PivotFieldID="972" Type="2" Expression="=[INItemXRef_AlternateID]" Transformation="" Order="4" Caption="Catalog ID" Aggregate="1" CalculationType="0" ShowTotal="0" SortOrder="0" SortType="0" Collapsed="0" Width="100" NoteID="bf327ee0-1330-f011-8366-0a640ff6d111" />
+              </PivotTable>
+            </FilterHeader>
+            <FilterHeader FilterID="e1e0aeb0-3f2b-f011-8366-0a640ff6d111" UserName="noah@fedcoseeds.com" ViewName="Results" FilterName="POE Stock Items" IsDefault="1" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="5">
+              <FilterRow FilterRowNbr="3" OpenBrackets="0" DataField="InventoryItem_descr" Condition="6" ValueSt="strawberry" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="1" />
+              <FilterRow FilterRowNbr="2" OpenBrackets="0" DataField="InventoryItemCurySettings_dfltSiteID" Condition="0" ValueSt="POE" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_descr" Condition="9" ValueSt="bulk" ValueSt2="" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <FilterHeader FilterID="a18dface-af4e-ef11-835c-0a640ff6d111" UserName="stasha@fedcoseeds.com" ViewName="Results" FilterName="OGS Items" IsDefault="0" IsShared="0" IsShortcut="0" IsSystem="0" IsHidden="0" FilterOrder="2">
+              <FilterRow FilterRowNbr="1" OpenBrackets="0" DataField="InventoryItem_itemClassID" Condition="6" ValueSt="OGS" CloseBrackets="0" Operator="0" IsUsed="1" FilterType="0" />
+            </FilterHeader>
+            <MUIScreen IsPortal="0" WorkspaceID="b667a14e-51ec-407d-b660-4775cbc5e747" Order="795652" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+        <SiteMap linkname="to1Screen">
+          <row Position="1" Title="Stock Items" Url="~/Pages/IN/IN202500.aspx" NodeID="f21272b4-6f90-4504-96fd-f825b085710b" ParentID="c45494a4-36f3-479f-b2de-d4fd01816970" SelectedUI="E">
+            <MUIScreen IsPortal="0" WorkspaceID="6557c1c6-747e-45bb-9072-54f096598d61" Order="5" SubcategoryID="6d40b0b6-18f4-4139-adac-8ec8cb2a17ea">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+            <MUIScreen IsPortal="0" WorkspaceID="b667a14e-51ec-407d-b660-4775cbc5e747" Order="30" SubcategoryID="6d40b0b6-18f4-4139-adac-8ec8cb2a17ea" />
+            <MUITile IsPortal="0" TileID="a6b07e24-2d8e-46e4-934b-171acfe3a791" WorkspaceID="6557c1c6-747e-45bb-9072-54f096598d61" Order="40" Title="New Stock Item" Icon="work" Parameters="" />
+          </row>
+        </SiteMap>
+      </row>
+    </GIDesign>
+    <MUIWorkspace>
+      <row IsPortal="0" WorkspaceID="b667a14e-51ec-407d-b660-4775cbc5e747" Order="895" Title="Customer Service" Icon="people" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" IsSystem="0" />
+      <row IsPortal="0" WorkspaceID="6557c1c6-747e-45bb-9072-54f096598d61" Order="23.53174" Title="Inventory" Icon="local_shipping" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSIN0000" IsSystem="0">
+        <MUIFavoriteWorkspace IsPortal="0" Username="" IsFavorite="1" />
+      </row>
+    </MUIWorkspace>
+    <MUISubcategory>
+      <row IsPortal="1" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="6d40b0b6-18f4-4139-adac-8ec8cb2a17ea" Order="128" Name="Profiles" Icon="" IsSystem="0" />
+    </MUISubcategory>
+    <MUIArea>
+      <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+    </MUIArea>
+  </data>
+</data-set>

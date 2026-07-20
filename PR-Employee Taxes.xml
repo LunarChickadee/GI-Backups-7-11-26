@@ -1,0 +1,346 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="1c79a673-11ea-4855-b894-f5f437b837ce" Name="PR-Employee Taxes" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIFilter LineNbr="5" IsActive="1" Name="InclUnrel" FieldName="PX.Data.Maintenance.GI.CheckboxCombobox+checkbox" DataType="string" DisplayName="Include Unreleased Paychecks" IsExpression="0" DefaultValue="=1" ColSpan="1" Required="0" />
+        <GIFilter LineNbr="4" IsActive="1" Name="TaxID" FieldName="PaycheckTax.taxID" DataType="string" DisplayName="Tax Code" IsExpression="0" ColSpan="1" Required="1" />
+        <GIFilter LineNbr="3" IsActive="1" Name="Year" FieldName="Year.year" DataType="string" DisplayName="Year" AvailableValues="2019;2019,2020;2020,2021;2021,2022;2022,2023;2023" IsExpression="1" DefaultValue="2021" ColSpan="1" Required="1" />
+        <GIFilter LineNbr="2" IsActive="0" Name="BranchID" FieldName="Paycheck.branchID" DataType="string" DisplayName="Branch" IsExpression="1" ColSpan="1" Required="0" />
+        <GIFilter LineNbr="1" IsActive="1" Name="NBranchID" FieldName="ARDocumentFilter.orgBAccountID" DataType="string" DisplayName="Company/Branch" IsExpression="1" ColSpan="1" Required="0" />
+        <GIGroupBy LineNbr="3" IsActive="1" DataFieldName="=Year([Paycheck.TransactionDate])" />
+        <GIGroupBy LineNbr="2" IsActive="1" DataFieldName="PaycheckTax.taxID" />
+        <GIGroupBy LineNbr="1" IsActive="1" DataFieldName="Paycheck.employeeID" />
+        <GINavigationScreen Link="PR208000" LineNbr="7" SortOrder="7" WindowMode="W" IsActive="1" NoteID="f8090b22-942e-49db-bcba-19855afd721b" />
+        <GINavigationScreen Link="PR203000" LineNbr="6" SortOrder="6" WindowMode="W" IsActive="1" NoteID="fa39faf0-850c-4abc-8ab9-f5e99a2aa6ba">
+          <GINavigationParameter LineNbr="1" FieldName="AcctCD" ParameterName="Employee.acctCD" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="PR641070" LineNbr="5" SortOrder="5" WindowMode="W" IsActive="1" NoteID="244436f0-7c44-4f2f-896c-76e93defc8e8">
+          <GINavigationParameter LineNbr="12" FieldName="OrgBAccountID" ParameterName="=isNull(@NBranchID,'NA')" IsExpression="0" />
+          <GINavigationParameter LineNbr="7" FieldName="taxCode" ParameterName="=[PaycheckTax.TaxID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="6" FieldName="EmplID" ParameterName="=[Paycheck.EmployeeID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="5" FieldName="ShowDetails" ParameterName="='true'" IsExpression="0" />
+          <GINavigationParameter LineNbr="4" FieldName="InclUnrel" ParameterName="=@InclUnrel" IsExpression="0" />
+          <GINavigationParameter LineNbr="3" FieldName="DateTo" ParameterName="='12/31/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="2" FieldName="DateFrom" ParameterName="='01/01/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="1" FieldName="DSelect" ParameterName="='TDATE'" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="PR641070" LineNbr="4" SortOrder="4" WindowMode="W" IsActive="1" NoteID="8e41da26-0bd4-44de-b9c0-a79f5a37400c">
+          <GINavigationParameter LineNbr="11" FieldName="OrgBAccountID" ParameterName="=isNull(@NBranchID,'NA')" IsExpression="0" />
+          <GINavigationParameter LineNbr="7" FieldName="taxCode" ParameterName="=[PaycheckTax.TaxID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="6" FieldName="EmplID" ParameterName="=[Paycheck.EmployeeID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="5" FieldName="ShowDetails" ParameterName="='true'" IsExpression="0" />
+          <GINavigationParameter LineNbr="4" FieldName="InclUnrel" ParameterName="=@InclUnrel" IsExpression="0" />
+          <GINavigationParameter LineNbr="3" FieldName="DateTo" ParameterName="='12/31/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="2" FieldName="DateFrom" ParameterName="='10/01/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="1" FieldName="DSelect" ParameterName="='TDATE'" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="PR641070" LineNbr="3" SortOrder="3" WindowMode="W" IsActive="1" NoteID="d501e68b-3528-4747-8f0d-b05c4592acf7">
+          <GINavigationParameter LineNbr="10" FieldName="OrgBAccountID" ParameterName="=isNull(@NBranchID,'NA')" IsExpression="0" />
+          <GINavigationParameter LineNbr="7" FieldName="taxCode" ParameterName="=[PaycheckTax.TaxID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="6" FieldName="EmplID" ParameterName="=[Paycheck.EmployeeID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="5" FieldName="ShowDetails" ParameterName="='true'" IsExpression="0" />
+          <GINavigationParameter LineNbr="4" FieldName="InclUnrel" ParameterName="=@InclUnrel" IsExpression="0" />
+          <GINavigationParameter LineNbr="3" FieldName="DateTo" ParameterName="='09/30/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="2" FieldName="DateFrom" ParameterName="='07/01/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="1" FieldName="DSelect" ParameterName="='TDATE'" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="PR641070" LineNbr="2" SortOrder="2" WindowMode="W" IsActive="1" NoteID="2c45a55f-9b54-4d34-a91b-e63528049751">
+          <GINavigationParameter LineNbr="9" FieldName="OrgBAccountID" ParameterName="=isNull(@NBranchID,'NA')" IsExpression="0" />
+          <GINavigationParameter LineNbr="7" FieldName="taxCode" ParameterName="=[PaycheckTax.TaxID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="6" FieldName="EmplID" ParameterName="=[Paycheck.EmployeeID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="5" FieldName="ShowDetails" ParameterName="='true'" IsExpression="0" />
+          <GINavigationParameter LineNbr="4" FieldName="InclUnrel" ParameterName="=@InclUnrel" IsExpression="0" />
+          <GINavigationParameter LineNbr="3" FieldName="DateTo" ParameterName="='06/30/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="2" FieldName="DateFrom" ParameterName="='04/01/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="1" FieldName="DSelect" ParameterName="='TDATE'" IsExpression="0" />
+        </GINavigationScreen>
+        <GINavigationScreen Link="PR641070" LineNbr="1" SortOrder="1" WindowMode="W" IsActive="1" NoteID="97b43cfd-c9d8-42c4-9fdf-2f70f5d2523c">
+          <GINavigationParameter LineNbr="8" FieldName="OrgBAccountID" ParameterName="=isNull(@NBranchID,'NA')" IsExpression="0" />
+          <GINavigationParameter LineNbr="7" FieldName="taxCode" ParameterName="=[PaycheckTax.TaxID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="6" FieldName="EmplID" ParameterName="=[Paycheck.EmployeeID]" IsExpression="0" />
+          <GINavigationParameter LineNbr="5" FieldName="ShowDetails" ParameterName="='true'" IsExpression="0" />
+          <GINavigationParameter LineNbr="4" FieldName="InclUnrel" ParameterName="=@InclUnrel" IsExpression="0" />
+          <GINavigationParameter LineNbr="3" FieldName="DateTo" ParameterName="='03/31/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="2" FieldName="DateFrom" ParameterName="='01/01/'+@Year" IsExpression="0" />
+          <GINavigationParameter LineNbr="1" FieldName="DSelect" ParameterName="='TDATE'" IsExpression="0" />
+        </GINavigationScreen>
+        <GISort LineNbr="3" IsActive="1" DataFieldName="PaycheckTax.taxID" SortOrder="A" />
+        <GISort LineNbr="1" IsActive="1" DataFieldName="Paycheck.employeeID" SortOrder="A" />
+        <GITable Alias="Year" Name="PX.Objects.PR.PRGovernmentReport" Type="0" />
+        <GITable Alias="PRTaxCode" Name="PX.Objects.PR.PRTaxCode" Type="0">
+          <GIResult LineNbr="44" SortOrder="34" IsActive="1" Field="govtRefNbr" Caption="Government Tax ID" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="a817072c-ebf6-44d7-a2db-462c22980bc4" />
+        </GITable>
+        <GITable Alias="PRPayGroup" Name="PX.Objects.PR.PRPayGroup" Type="0">
+          <GIResult LineNbr="43" SortOrder="2" IsActive="1" Field="payGroupID" Caption="Pay Group" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="8a1f0a15-3d1e-4a3d-afce-3274e47fd2e4" />
+        </GITable>
+        <GITable Alias="PREmployeeAttribute" Name="PX.Objects.PR.PREmployeeAttribute" Type="0">
+          <GIResult LineNbr="37" SortOrder="5" IsActive="1" Field="= '****'+Right( [PREmployeeAttribute.Value], 4 )" SchemaField="PREmployeeAttribute.Value" Caption="SSN" Width="105" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="21e283fe-958d-427c-a4be-810039e165b1" />
+        </GITable>
+        <GITable Alias="PaycheckTax" Name="PX.Objects.PR.PRPaymentTax" Type="0">
+          <GIRelation LineNbr="8" ChildTable="PRTaxCode" IsActive="1" JoinType="L">
+            <GIOn LineNbr="27" ParentField="taxID" Condition="E" ChildField="taxID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="7" ChildTable="EmployeeTaxAttribute" IsActive="1" JoinType="L">
+            <GIOn LineNbr="13" ParentField="=UCase([EmployeeTaxAttribute.SettingName])" Condition="LL" ChildField="='ISEXEMPTED'" Operation="A" />
+            <GIOn LineNbr="11" ParentField="Paycheck.EmployeeID" Condition="E" ChildField="EmployeeTaxAttribute.BAccountID" Operation="A" />
+            <GIOn LineNbr="10" ParentField="PaycheckTax.TaxID" Condition="E" ChildField="EmployeeTaxAttribute.TaxID" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="35" SortOrder="30" IsActive="1" Field="=SUM([PaycheckTax.WageBaseHours])" SchemaField="PaycheckTax.WageBaseHours" Caption="YTD Tax Hours" Width="105" IsVisible="1" DefaultNav="0" TotalAggregateFunction="SUM" NavigationNbr="5" QuickFilter="0" FastFilter="1" RowID="5278d368-67f3-40b1-ba8c-140b2246bcfb" />
+          <GIResult LineNbr="34" SortOrder="26" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=4, [PaycheckTax.WageBaseHours],0)" SchemaField="PaycheckTax.WageBaseHours" Caption="Q4 Tax Hours" StyleFormula="='blue20'" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="4" QuickFilter="0" FastFilter="1" RowID="5c28015f-2d10-47c9-86b2-bb0ae1a1d12d" />
+          <GIResult LineNbr="33" SortOrder="22" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=3, [PaycheckTax.WageBaseHours],0)" SchemaField="PaycheckTax.WageBaseHours" Caption="Q3 Tax Hours" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="3" QuickFilter="0" FastFilter="1" RowID="caad8a65-e935-434b-9f4a-da189014bce4" />
+          <GIResult LineNbr="32" SortOrder="18" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=2, [PaycheckTax.WageBaseHours],0)" SchemaField="PaycheckTax.WageBaseHours" Caption="Q2 Tax Hours" StyleFormula="='blue20'" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="2" QuickFilter="0" FastFilter="1" RowID="1cfc2d8b-804a-4ded-87ec-f5a867cfa6c1" />
+          <GIResult LineNbr="31" SortOrder="14" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=1, [PaycheckTax.WageBaseHours],0)" SchemaField="PaycheckTax.WageBaseHours" Caption="Q1 Tax Hours" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="1" QuickFilter="0" FastFilter="1" RowID="b6d58ba9-3c2b-4059-960a-535b8710325a" />
+          <GIResult LineNbr="30" SortOrder="33" IsActive="1" Field="=SUM(isNull([PaycheckTax.TaxAmount],0))" SchemaField="PaycheckTax.TaxAmount" Caption="YTD Tax Amt" Width="105" IsVisible="1" DefaultNav="0" TotalAggregateFunction="SUM" NavigationNbr="5" QuickFilter="0" FastFilter="1" RowID="a8a817f0-09a1-4f2b-a70c-7a65131123fe" />
+          <GIResult LineNbr="29" SortOrder="31" IsActive="1" Field="= SUM(isNull([PaycheckTax.WageBaseGrossAmt], 0))" SchemaField="PaycheckTax.WageBaseGrossAmt" Caption="YTD Tax Gross Amt" Width="105" IsVisible="1" DefaultNav="0" TotalAggregateFunction="SUM" NavigationNbr="5" QuickFilter="0" FastFilter="1" RowID="218c348f-2ea2-43cf-9a0c-caa226ed3e19" />
+          <GIResult LineNbr="28" SortOrder="32" IsActive="1" Field="= SUM(isNull([PaycheckTax.WageBaseAmount],0))" SchemaField="PaycheckTax.WageBaseAmount" Caption="YTD Appl. Wages" Width="105" IsVisible="1" DefaultNav="0" TotalAggregateFunction="SUM" NavigationNbr="5" QuickFilter="0" FastFilter="1" RowID="b9538603-07e6-45f7-af53-076f2d0098de" />
+          <GIResult LineNbr="26" SortOrder="27" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=4, [PaycheckTax.WageBaseGrossAmt], 0)" SchemaField="PaycheckTax.WageBaseGrossAmt" Caption="Q4 Tax Gross Amount" StyleFormula="='blue20'" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="4" QuickFilter="0" FastFilter="1" RowID="83c36843-5879-455b-b921-c6d0a7ecf5c9" />
+          <GIResult LineNbr="25" SortOrder="23" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=3, [PaycheckTax.WageBaseGrossAmt], 0)" SchemaField="PaycheckTax.WageBaseGrossAmt" Caption="Q3 Tax Gross Amount" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="3" QuickFilter="0" FastFilter="1" RowID="d1c346e5-a4e9-4599-91ef-af5966649d0c" />
+          <GIResult LineNbr="24" SortOrder="19" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=2, [PaycheckTax.WageBaseGrossAmt], 0)" SchemaField="PaycheckTax.WageBaseGrossAmt" Caption="Q2 Tax Gross Amount" StyleFormula="='blue20'" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="2" QuickFilter="0" FastFilter="1" RowID="275fc578-4560-40a7-820c-4703a59011c2" />
+          <GIResult LineNbr="23" SortOrder="15" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=1, [PaycheckTax.WageBaseGrossAmt], 0)" SchemaField="PaycheckTax.WageBaseGrossAmt" Caption="Q1 Tax Gross Amount" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="1" QuickFilter="0" FastFilter="1" RowID="d36fd36b-2e3e-43ef-8d65-308c6a6f85f8" />
+          <GIResult LineNbr="22" SortOrder="29" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=4, [PaycheckTax.TaxAmount], 0)" SchemaField="Paycheck.TaxAmount" Caption="Q4 Tax Amount" StyleFormula="='blue20'" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="4" QuickFilter="0" FastFilter="1" RowID="07cc1543-5710-432d-b443-786aa8af97e8" />
+          <GIResult LineNbr="21" SortOrder="25" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=3, [PaycheckTax.TaxAmount], 0)" SchemaField="PaycheckTax.TaxAmount" Caption="Q3 Tax Amount" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="3" QuickFilter="0" FastFilter="1" RowID="7f63c0f7-9305-4426-b30e-2c5c52daf36f" />
+          <GIResult LineNbr="19" SortOrder="17" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=1, [PaycheckTax.TaxAmount], 0)" SchemaField="PaycheckTax.TaxAmount" Caption="Q1 Tax Amount" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="1" QuickFilter="0" FastFilter="1" RowID="e39864e9-c6b2-4855-85f8-899ba0ba1b1b" />
+          <GIResult LineNbr="18" SortOrder="28" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=4, [PaycheckTax.WageBaseAmount], 0)" SchemaField="PaycheckTax.WageBaseAmount" Caption="Q4 Appl. Wages" StyleFormula="='blue20'" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="4" QuickFilter="0" FastFilter="1" RowID="fedff682-9269-4bf3-85c6-c56bf8d286c6" />
+          <GIResult LineNbr="17" SortOrder="24" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=3, [PaycheckTax.WageBaseAmount], 0)" SchemaField="PaycheckTax.WageBaseAmount" Caption="Q3 Appl. Wages" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="3" QuickFilter="0" FastFilter="1" RowID="c5b90c3e-3946-48b9-949e-e970b2bb2f40" />
+          <GIResult LineNbr="16" SortOrder="20" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=2, [PaycheckTax.WageBaseAmount], 0)" SchemaField="PaycheckTax.WageBaseAmount" Caption="Q2 Appl. Wages" StyleFormula="='blue20'" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="2" QuickFilter="0" FastFilter="1" RowID="c78f5e8b-36d7-47be-91e3-f2cee65aeabe" />
+          <GIResult LineNbr="15" SortOrder="11" IsActive="1" Field="taxID" Caption="Tax Code" IsVisible="1" DefaultNav="0" AggregateFunction="MAX" NavigationNbr="7" QuickFilter="0" FastFilter="1" RowID="a8d55997-4fab-4848-9c0d-13b6ac7700a8" />
+          <GIResult LineNbr="14" SortOrder="16" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=1, [PaycheckTax.WageBaseAmount], 0)" SchemaField="PaycheckTax.WageBaseAmount" Caption="Q1 Appl. Wages" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="1" QuickFilter="0" FastFilter="1" RowID="4680a7a2-0aa5-4c96-81b5-f0e9b875b9fa" />
+        </GITable>
+        <GITable Alias="Paycheck" Name="PX.Objects.PR.PRPayment" Type="0">
+          <GIRelation LineNbr="10" ChildTable="PREmployeeAttribute" IsActive="1" JoinType="L">
+            <GIOn LineNbr="25" ParentField="='Employee_FED_SocialSecurityNumber'" Condition="E" ChildField="PREmployeeAttribute.SettingName" Operation="A" />
+            <GIOn LineNbr="24" ParentField="employeeID" Condition="E" ChildField="PREmployeeAttribute.BAccountID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="9" ChildTable="Employee" IsActive="1" JoinType="L">
+            <GIOn LineNbr="26" ParentField="employeeID" Condition="E" ChildField="bAccountID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="4" ChildTable="PaycheckTax" IsActive="1" JoinType="I">
+            <GIOn LineNbr="20" ParentField="voided" Condition="NE" ChildField="=1" Operation="A" />
+            <GIOn LineNbr="19" ParentField="docType" Condition="NE" ChildField="='VCK'" Operation="A" />
+            <GIOn LineNbr="6" ParentField="refNbr" Condition="E" ChildField="PaycheckTax.RefNbr" CloseBrackets=")" Operation="A" />
+            <GIOn LineNbr="5" OpenBrackets="(" ParentField="docType" Condition="E" ChildField="PaycheckTax.DocType" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="27" SortOrder="13" IsActive="1" Field="=Year([Paycheck.TransactionDate])" SchemaField="Employee.BAccountID" Caption="Year" Width="105" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="f6521a91-bb81-4a2a-b79e-fc408d8e927e" />
+          <GIResult LineNbr="20" SortOrder="21" IsActive="1" Field="= IIF (Switch(Month( [Paycheck.TransactionDate])&gt;=1 and Month([Paycheck.TransactionDate])&lt;=3, 1, Month( [Paycheck.TransactionDate])&gt;=4 and Month([Paycheck.TransactionDate])&lt;=6, 2,Month( [Paycheck.TransactionDate])&gt;=7 and Month([Paycheck.TransactionDate])&lt;=9, 3,Month( [Paycheck.TransactionDate])&gt;=10 and Month([Paycheck.TransactionDate])&lt;=12, 4)=2, [PaycheckTax.TaxAmount], 0)" SchemaField="PaycheckTax.TaxAmount" Caption="Q2 Tax Amount" StyleFormula="='blue20'" Width="105" IsVisible="1" DefaultNav="0" AggregateFunction="SUM" TotalAggregateFunction="SUM" NavigationNbr="2" QuickFilter="0" FastFilter="1" RowID="be57f1c1-3a00-410a-b0db-596582fd0506" />
+        </GITable>
+        <GITable Alias="EPEmployeePosition" Name="PX.Objects.EP.EPEmployeePosition" Type="0">
+          <GIResult LineNbr="40" SortOrder="7" IsActive="1" Field="positionID_description" Caption="Position" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="569c89e4-8d47-4ec2-b4ca-d92fa20b4fa2" />
+          <GIResult LineNbr="39" SortOrder="9" IsActive="1" Field="=IIF([EPEmployeePosition.IsTerminated]=1, [EPEmployeePosition.EndDate],null)" SchemaField="EPEmployeePosition.EndDate" Caption="Termination Date" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="ecb1a633-bef8-457f-95fc-5eef8d01286b" />
+          <GIResult LineNbr="38" SortOrder="8" IsActive="1" Field="startDate" Caption="Position Start Date" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="0" RowID="ff48269c-dc9e-4f93-9a8e-82c8b23d1a84" />
+        </GITable>
+        <GITable Alias="EmployeeTaxAttribute" Name="PX.Objects.PR.PREmployeeTaxAttribute" Type="0">
+          <GIResult LineNbr="11" SortOrder="10" IsActive="1" Field="=isNull([EmployeeTaxAttribute.Value], 0)" SchemaField="Paycheck.Voided" Caption="Is Exempted From Tax" Width="90" IsVisible="1" DefaultNav="0" AggregateFunction="MAX" QuickFilter="1" FastFilter="0" RowID="8146804d-6b75-4fee-9118-5bcd03c98a03" />
+          <GIResult LineNbr="10" SortOrder="12" IsActive="0" Field="settingName" IsVisible="1" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="f2c6e304-10d5-4e9f-abf1-c0f8232c1433" />
+        </GITable>
+        <GITable Alias="EmployeeTax" Name="PX.Objects.PR.PREmployeeTax" Type="0" />
+        <GITable Alias="Employee" Name="PX.Objects.PR.PREmployee" Type="0">
+          <GIRelation LineNbr="12" ChildTable="PRPayGroup" IsActive="1" JoinType="L">
+            <GIOn LineNbr="21" ParentField="payGroupID" Condition="E" ChildField="payGroupID" Operation="A" />
+          </GIRelation>
+          <GIRelation LineNbr="11" ChildTable="EPEmployeePosition" IsActive="1" JoinType="L">
+            <GIOn LineNbr="23" ParentField="Employee.PositionLineCntr" Condition="E" ChildField="lineNbr" Operation="A" />
+            <GIOn LineNbr="22" ParentField="bAccountID" Condition="E" ChildField="employeeID" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="42" SortOrder="1" IsActive="1" Field="departmentID" Caption="Department" IsVisible="0" DefaultNav="1" QuickFilter="0" FastFilter="1" RowID="083f6cb2-85b7-4abe-a8a7-5584bc6612d7" />
+          <GIResult LineNbr="36" SortOrder="6" IsActive="1" Field="vStatus" Caption="Status" IsVisible="0" DefaultNav="0" QuickFilter="0" FastFilter="1" RowID="a515f622-93eb-4e0e-bdde-7b2b3248ee44" />
+          <GIResult LineNbr="13" SortOrder="3" IsActive="1" Field="acctCD" IsVisible="1" DefaultNav="0" NavigationNbr="6" QuickFilter="0" FastFilter="1" RowID="43ac358c-20df-4470-9ca2-64a2f94cbf70" />
+          <GIResult LineNbr="12" SortOrder="4" IsActive="1" Field="acctName" IsVisible="1" DefaultNav="0" QuickFilter="1" FastFilter="1" RowID="d314ea47-b4da-4c33-a80d-f7ffd251186c" />
+        </GITable>
+        <GITable Alias="ARDocumentFilter" Name="PX.Objects.AR.ARDocumentEnq+ARDocumentFilter" Type="0" />
+        <GIWhere LineNbr="10" IsActive="1" DataFieldName="Paycheck.branchID" Condition="IN" IsExpression="0" Value1="[NBranchID]" Operation="A" />
+        <GIWhere LineNbr="8" IsActive="0" DataFieldName="Paycheck.branchID" Condition="E" IsExpression="0" Value1="[BranchID]" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="7" IsActive="0" OpenBrackets="(" DataFieldName="[BranchID]" Condition="NU" IsExpression="0" Operation="O" />
+        <GIWhere LineNbr="6" IsActive="1" DataFieldName="PaycheckTax.taxID" Condition="E" IsExpression="0" Value1="[TaxID]" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="5" IsActive="1" OpenBrackets="(" DataFieldName="[TaxID]" Condition="NU" IsExpression="0" Operation="O" />
+        <GIWhere LineNbr="4" IsActive="1" OpenBrackets="(" DataFieldName="[Year]" Condition="E" IsExpression="0" Value1="=Year([Paycheck.TransactionDate])" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="Paycheck.released" Condition="NE" IsExpression="0" Value1="[InclUnrel]" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="2" IsActive="1" OpenBrackets="(" DataFieldName="[InclUnrel]" Condition="E" IsExpression="0" Value1="=1" Operation="O" />
+        <SiteMap linkname="toDesignById">
+          <row Title="Employee Taxes" Url="~/GenericInquiry/GenericInquiry.aspx?id=1c79a673-11ea-4855-b894-f5f437b837ce" ScreenID="PR4030P3" NodeID="a3344c57-f1ac-4c46-9f54-8d77a8d8f6dd" ParentID="523fe686-b774-4820-b727-31a45bd59209" SelectedUI="E">
+            <MUIScreen IsPortal="0" WorkspaceID="75769371-f8cf-430b-9a8d-b5413eb9fd66" Order="60" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4">
+              <MUIPinnedScreen IsPortal="0" Username="" IsPinned="1" />
+            </MUIScreen>
+          </row>
+        </SiteMap>
+      </row>
+    </GIDesign>
+    <MUIWorkspace>
+      <row IsPortal="0" WorkspaceID="75769371-f8cf-430b-9a8d-b5413eb9fd66" Order="86" Title="Payroll" Icon="payroll" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" ScreenID="WSPR0000" IsSystem="0" />
+    </MUIWorkspace>
+    <MUISubcategory>
+      <row IsPortal="1" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+      <row IsPortal="0" SubcategoryID="98e86774-69e3-41ea-b94f-eb2c7a8426d4" Order="896" Name="Inquiries" Icon="" IsSystem="1" />
+    </MUISubcategory>
+    <MUIArea>
+      <row IsPortal="0" AreaID="62cfd5dc-8eb9-4e92-bbcd-e0a99eb5e5df" Order="20" Name="Operations" />
+    </MUIArea>
+  </data>
+</data-set>

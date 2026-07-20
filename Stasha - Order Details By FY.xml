@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<data-set>
+  <relations format-version="4" relations-version="20240815" main-table="GIDesign" stable-sharing="True" file-name="(Name)" unique-key="GIDesign (Name)">
+    <link from="GIFilter (DesignID)" to="GIDesign (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)" />
+    <link from="GIGroupBy (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassAction (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIMassUpdateField (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationScreen (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GINavigationParameter (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GINavigationCondition (DesignID, NavigationScreenLineNbr)" to="GINavigationScreen (DesignID, LineNbr)" />
+    <link from="GIOn (DesignID, RelationNbr)" to="GIRelation (DesignID, LineNbr)" />
+    <link from="GIRecordDefault (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIRelation (DesignID, ParentTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIRelation (DesignID, ChildTable)" to="GITable (DesignID, Alias)" />
+    <link from="GIResult (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIResult (ObjectName, DesignID)" to="GITable (Alias, DesignID)" />
+    <link from="GISort (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GITable (DesignID)" to="GIDesign (DesignID)" />
+    <link from="GIWhere (DesignID)" to="GIDesign (DesignID)" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignById" baseurl="~/GenericInquiry/GenericInquiry.aspx" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (DesignID)" type="WeakByUrl" linkname="toDesignByIdNew" baseurl="~/Scripts/Screens/GenericInquiry.html" paramnames="id" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByName" baseurl="~/GenericInquiry/GenericInquiry.aspx" />
+    <link from="SiteMap (Url)" to="GIDesign (Name)" type="WeakByUrl" linkname="toDesignByNameNew" baseurl="~/Scripts/Screens/GenericInquiry.html" />
+    <link from="ListEntryPoint (ListScreenID)" to="SiteMap (ScreenID)" />
+    <link from="SiteMap (ScreenID)" to="GIDesign (PrimaryScreenIDNew)" linkname="to1Screen" />
+    <link from="FilterHeader (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="FilterRow (FilterID)" to="FilterHeader (FilterID)" />
+    <link from="PivotTable (NoteID)" to="FilterHeader (RefNoteID)" />
+    <link from="PivotField (ScreenID, PivotTableID)" to="PivotTable (ScreenID, PivotTableID)" />
+    <link from="MUIScreen (NodeID)" to="SiteMap (NodeID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUIScreen (WorkspaceID)" type="FromMaster" linkname="workspaceToScreen" split-location="yes" updateable="True" />
+    <link from="MUISubcategory (SubcategoryID)" to="MUIScreen (SubcategoryID)" type="FromMaster" updateable="True" />
+    <link from="MUITile (ScreenID)" to="SiteMap (ScreenID)" />
+    <link from="MUIWorkspace (WorkspaceID)" to="MUITile (WorkspaceID)" type="FromMaster" linkname="workspaceToTile" split-location="yes" updateable="True" />
+    <link from="MUIArea (AreaID)" to="MUIWorkspace (AreaID)" type="FromMaster" updateable="True" />
+    <link from="MUIPinnedScreen (NodeID, WorkspaceID)" to="MUIScreen (NodeID, WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="MUIFavoriteWorkspace (WorkspaceID)" to="MUIWorkspace (WorkspaceID)" type="WeakIfEmpty" isEmpty="Username" />
+    <link from="GIDesign (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIFilter (NoteID)" to="GIFilterKvExt (RecordID)" type="RowKvExt" />
+    <link from="GIGroupBy (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIOn (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIRelation (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIResult (NoteID)" to="GIResultKvExt (RecordID)" type="RowKvExt" />
+    <link from="GISort (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GITable (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="GIWhere (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="Note (NoteID)" type="Note" />
+    <link from="FilterHeader (NoteID)" to="FilterHeaderKvExt (RecordID)" type="RowKvExt" />
+  </relations>
+  <layout>
+    <table name="GIDesign" unique-key="GIDesign (Name)">
+      <table name="GIFilter" uplink="(DesignID) = (DesignID)" unique-key="GIFilter (DesignID, Name, IsActive)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+        <table name="GIFilterKvExt" uplink="(NoteID) = (RecordID)" />
+      </table>
+      <table name="GIGroupBy" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIMassAction" uplink="(DesignID) = (DesignID)" />
+      <table name="GIMassUpdateField" uplink="(DesignID) = (DesignID)" />
+      <table name="GINavigationScreen" uplink="(DesignID) = (DesignID)">
+        <table name="GINavigationParameter" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+        <table name="GINavigationCondition" uplink="(DesignID, LineNbr) = (DesignID, NavigationScreenLineNbr)" />
+      </table>
+      <table name="GIRecordDefault" uplink="(DesignID) = (DesignID)" />
+      <table name="GISort" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GITable" uplink="(DesignID) = (DesignID)">
+        <table name="GIRelation" uplink="(DesignID, Alias) = (DesignID, ParentTable)">
+          <table name="GIOn" uplink="(DesignID, LineNbr) = (DesignID, RelationNbr)">
+            <table name="Note" uplink="(NoteID) = (NoteID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+        </table>
+        <table name="GIResult" uplink="(Alias, DesignID) = (ObjectName, DesignID)">
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="GIResultKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="GIWhere" uplink="(DesignID) = (DesignID)">
+        <table name="Note" uplink="(NoteID) = (NoteID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignById">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(DesignID) = (Url)" linkname="toDesignByIdNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByName">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(Name) = (Url)" linkname="toDesignByNameNew">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="SiteMap" uplink="(PrimaryScreenIDNew) = (ScreenID)" linkname="to1Screen">
+        <table name="ListEntryPoint" uplink="(ScreenID) = (ListScreenID)" />
+        <table name="FilterHeader" uplink="(ScreenID) = (ScreenID)">
+          <table name="FilterRow" uplink="(FilterID) = (FilterID)" />
+          <table name="PivotTable" uplink="(RefNoteID) = (NoteID)">
+            <table name="PivotField" uplink="(ScreenID, PivotTableID) = (ScreenID, PivotTableID)" />
+          </table>
+          <table name="Note" uplink="(NoteID) = (NoteID)" />
+          <table name="FilterHeaderKvExt" uplink="(NoteID) = (RecordID)" />
+        </table>
+        <table name="MUIScreen" uplink="(NodeID) = (NodeID)">
+          <table name="MUIPinnedScreen" uplink="(NodeID, WorkspaceID) = (NodeID, WorkspaceID)" />
+        </table>
+        <table name="MUITile" uplink="(ScreenID) = (ScreenID)" />
+      </table>
+      <table name="Note" uplink="(NoteID) = (NoteID)" />
+    </table>
+    <table name="MUIWorkspace">
+      <table name="MUIFavoriteWorkspace" uplink="(WorkspaceID) = (WorkspaceID)" />
+    </table>
+    <table name="MUISubcategory" />
+    <table name="MUIArea" />
+  </layout>
+  <data>
+    <GIDesign>
+      <row DesignID="1d3bd7a2-c8af-4cb8-9426-7ebf4b8d2314" Name="Stasha - Order Details By FY" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GITable Alias="StashaWeekofFY1" Name="ebd7e11e-1ccb-48b2-97d0-ab27929d9bde" Type="1">
+          <GIResult LineNbr="3" SortOrder="3" IsActive="1" Field="DateInfo_Formula17ddb864e49e4b429b0c5f75a4e94587" Caption="FY Week" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="2d912285-170e-444f-9a3e-bc924593611d" />
+        </GITable>
+        <GITable Alias="SOOrder" Name="PX.Objects.SO.SOOrder" Type="0">
+          <GIRelation LineNbr="1" ChildTable="StashaWeekofFY1" IsActive="1" JoinType="L">
+            <GIOn LineNbr="1" ParentField="orderDate" Condition="E" ChildField="DateInfo_date" Operation="A" />
+          </GIRelation>
+          <GIResult LineNbr="6" SortOrder="6" IsActive="1" Field="status" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="a0a422c9-f0ca-4aa6-b056-bec60f1d7643" />
+          <GIResult LineNbr="5" SortOrder="5" IsActive="1" Field="orderNbr" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="fb34ff5d-b697-4812-98c5-49f5d02a9f56" />
+          <GIResult LineNbr="4" SortOrder="4" IsActive="1" Field="defaultSiteID" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="f184f9f9-e4ac-4cb4-89fa-52fe303811db" />
+          <GIResult LineNbr="2" SortOrder="2" IsActive="1" Field="orderDate" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="011185e7-87f9-42d3-957a-98ea20ef9d19" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Field="orderType" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="45c9d567-8648-4628-a22d-f4db970eb03a" />
+        </GITable>
+        <GIWhere LineNbr="5" IsActive="1" DataFieldName="SOOrder.status" Condition="NE" IsExpression="0" Value1="L" Operation="A" />
+        <GIWhere LineNbr="4" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="0" Value1="='SO'" CloseBrackets=")" Operation="A" />
+        <GIWhere LineNbr="3" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="0" Value1="='GO'" Operation="O" />
+        <GIWhere LineNbr="2" IsActive="1" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="0" Value1="='DP'" Operation="O" />
+        <GIWhere LineNbr="1" IsActive="1" OpenBrackets="(" DataFieldName="SOOrder.orderType" Condition="E" IsExpression="0" Value1="='IN'" Operation="O" />
+      </row>
+      <row DesignID="ebd7e11e-1ccb-48b2-97d0-ab27929d9bde" Name="Stasha - Week of FY-1" FilterColCount="3" PageSize="0" ExportTop="0" NewRecordCreationEnabled="0" MassDeleteEnabled="0" AutoConfirmDelete="0" MassRecordsUpdateEnabled="0" MassActionsOnRecordsEnabled="0" ExposeViaOData="0" ExposeViaMobile="0" ShowDeletedRecords="0" ShowArchivedRecords="0" NotesAndFilesTable="$&lt;None&gt;" MLDetectionEnabled="0" MLReCalcIntervalType="1" SkipEmptyGroups="0">
+        <GIGroupBy LineNbr="3" IsActive="0" DataFieldName="DateInfo.dateInt" />
+        <GIGroupBy LineNbr="2" IsActive="0" DataFieldName="DateInfo.Month" />
+        <GIGroupBy LineNbr="1" IsActive="0" DataFieldName="DateInfo.Day" />
+        <GITable Alias="DateInfo" Name="PX.SM.DateInfo" Type="0">
+          <GIResult LineNbr="12" SortOrder="7" IsActive="1" Field="month" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="108bce24-0f4e-4f98-b516-31ae92e79669" />
+          <GIResult LineNbr="11" SortOrder="6" IsActive="1" Field="=switch(&#x9;&#x9;&#x9;&#x9; [DateInfo.Month] = 7,'01', [DateInfo.Month] = 8,'02', [DateInfo.Month] = 9,'03', [DateInfo.Month] = 10,'04', [DateInfo.Month] = 11,'05', [DateInfo.Month] = 12,'06', [DateInfo.Month] = 1,'07', [DateInfo.Month] = 2,'08', [DateInfo.Month] = 3,'09', [DateInfo.Month] = 4,'10', [DateInfo.Month] = 5,'11', [DateInfo.Month] = 6,'12')" Caption="FY Month" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="d73aebcb-f7ef-4c9c-b373-01db98823bb4" />
+          <GIResult LineNbr="10" SortOrder="5" IsActive="1" Field="=switch(&#x9;&#x9;&#x9;&#x9;    [DateInfo.Date_Day]&gt;= 1 and [DateInfo.Date_Day] &lt;= 7,1,&#x9;   [DateInfo.Date_Day]&gt;=8 and [DateInfo.Date_Day] &lt;=14,2,    [DateInfo.Date_Day]&gt;= 15 and [DateInfo.Date_Day] &lt;= 21,3,&#x9;    [DateInfo.Date_Day]&gt;= 22 and [DateInfo.Date_Day] &lt;= 28,4,&#x9;    [DateInfo.Date_Day]&gt;= 29 and [DateInfo.Date_Day] &lt;= 31,5    )" Caption="FY Week of Month" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="cac17ccd-ddc6-4e0b-bc7b-5ebb87faa200" />
+          <GIResult LineNbr="9" SortOrder="4" IsActive="1" Field="dateInt" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="75a5c1b3-d8ce-4ab7-82b6-54bd0e10da61" />
+          <GIResult LineNbr="8" SortOrder="3" IsActive="1" Field="date" Caption="FY Date" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="4cedccde-9f88-4084-be86-b620cc34d57a" />
+          <GIResult LineNbr="7" SortOrder="2" IsActive="1" Field="=switch([DateInfo.DateInt]&gt;=20230701 and [DateInfo.DateInt] &lt;= 20240630,46,[DateInfo.DateInt]&gt;=20240701 and [DateInfo.DateInt] &lt;= 20250630,47,[DateInfo.DateInt]&gt;=20250701 and [DateInfo.DateInt] &lt;= 20260630,48,[DateInfo.DateInt]&gt;=20260701 and [DateInfo.DateInt] &lt;= 20270630,49,[DateInfo.DateInt]&gt;=20270701 and [DateInfo.DateInt] &lt;= 20280630,50,)" Caption="FY" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="5f523131-7ed3-44e6-acb8-b60a26d2afe1" />
+          <GIResult LineNbr="1" SortOrder="1" IsActive="1" Caption="FY Week" IsVisible="1" DefaultNav="1" QuickFilter="0" FastFilter="0" RowID="17ddb864-e49e-4b42-9b0c-5f75a4e94587">
+            <column name="Field"><![CDATA[=switch(						[DateInfo.Month] = 	07	and [DateInfo.Day] <=	07	,	01	,[DateInfo.Month] = 	07	and [DateInfo.Day] <=	14	,	02	,[DateInfo.Month] = 	07	and [DateInfo.Day] <=	21	,	03	,[DateInfo.Month] = 	07	and [DateInfo.Day] <=	28	,	04	,[DateInfo.Month] = 	07	and [DateInfo.Day] <=	31	,	05	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	04	,	05	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	11	,	06	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	18	,	07	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	25	,	08	,[DateInfo.Month] = 	08	and [DateInfo.Day] <=	31	,	09	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	01	,	09	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	08	,	10	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	15	,	11	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	22	,	12	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	29	,	13	,[DateInfo.Month] = 	09	and [DateInfo.Day] <=	30	,	14	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	06	,	14	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	13	,	15	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	20	,	16	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	27	,	17	,[DateInfo.Month] = 	10	and [DateInfo.Day] <=	31	,	18	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	03	,	18	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	10	,	19	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	17	,	20	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	24	,	21	,[DateInfo.Month] = 	11	and [DateInfo.Day] <=	30	,	22	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	01	,	22	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	08	,	23	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	15	,	24	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	22	,	25	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	29	,	26	,[DateInfo.Month] = 	12	and [DateInfo.Day] <=	31	,	27	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	05	,	27	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	12	,	28	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	19	,	29	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	26	,	30	,[DateInfo.Month] = 	01	and [DateInfo.Day] <=	31	,	31	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	02	,	31	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	09	,	32	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	16	,	33	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	23	,	34	,[DateInfo.Month] = 	02	and [DateInfo.Day] <=	29	,	35	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	02	,	35	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	09	,	36	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	16	,	37	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	23	,	38	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	30	,	39	,[DateInfo.Month] = 	03	and [DateInfo.Day] <=	31	,	40	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	06	,	40	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	13	,	41	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	20	,	42	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	27	,	43	,[DateInfo.Month] = 	04	and [DateInfo.Day] <=	30	,	44	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	04	,	44	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	11	,	45	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	18	,	46	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	25	,	47	,[DateInfo.Month] = 	05	and [DateInfo.Day] <=	31	,	48	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	01	,	48	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	08	,	49	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	15	,	50	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	22	,	51	,[DateInfo.Month] = 	06	and [DateInfo.Day] <=	30	,	52	)]]></column>
+          </GIResult>
+        </GITable>
+        <GIWhere LineNbr="1" IsActive="0" DataFieldName="DateInfo.date" Condition="B" IsExpression="0" Value1="07/01/2023" Value2="06/30/2030" Operation="A" />
+      </row>
+    </GIDesign>
+  </data>
+</data-set>
